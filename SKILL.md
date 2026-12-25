@@ -16,7 +16,7 @@ description: >-
 
 > **按需加载的参考文档**：
 > - 视觉设计系统、多色板库、3:4/9:16 双比例与文字减法规范：[references/visual-system.md](./references/visual-system.md)
-> - 27 种交互动效与实操装裱原语（含 B-roll 浏览器/手机样机框）、3 种 HUD 模式与 `plan.json` Schema 手册：[references/scene-primitives-catalog.md](./references/scene-primitives-catalog.md)
+> - 38 种交互动效与实操装裱原语（含 B-roll 浏览器/手机样机框、手绘批注 Prompt、漏斗汇聚、动态排行、审计开关、雷达扫描、LED 记分板等）、5 种转场（含 `sunburst_wipe`）、3 种 HUD 模式与 `plan.json` Schema 手册：[references/scene-primitives-catalog.md](./references/scene-primitives-catalog.md)
 
 ---
 
@@ -59,7 +59,7 @@ description: >-
 查阅 [references/visual-system.md](./references/visual-system.md) 与 [references/scene-primitives-catalog.md](./references/scene-primitives-catalog.md)，输出 `projects/<proj>/storyboard.md`：
 1. **3:7 人机节奏锁死**：真人出镜总时长控制在 `25%–32%`（底部破框人像卡 `popout_card` 占 `18%–25%` + 全屏景深/真诚收尾 `live_depth`/`live_clean` 占 `3%–8%`）；纯全屏动态图解占 `68%–75%`。
 2. **注意力重启法则**：任意连续浅色纯图解不超过 `12–16s`，到限前必触发「浅↔深极性翻转」「真人回归 2–4s」或「1.2–2.0s 全屏强调色高潮插卡」。
-3. **语义到视觉映射**：开场用 `dual_sphere_flow` + 破框真人；总纲用 `roadmap_grid`；现实门槛/避坑用深色 `checkpoint_gates`；双机制对比用 `inequality_split` 与深色 `dark_polarity_bars`；高潮定论用 `magenta_interstitial` + `live_depth`；分支选择用 `router_branch`；路径总结用 `timeline_tube` + `summary_cta`；最后 `1.0–1.8s` 用 `live_clean` 零包装真诚收尾。
+3. **语义到视觉映射**：开场用 `dual_sphere_flow` + 破框真人；总纲用 `roadmap_grid`；现实门槛/避坑用深色 `checkpoint_gates` 或 `audit_switch_matrix`；Prompt 拆解用 `annotated_prompt_card`；多源汇总用 `funnel_tube_convergence`；排名/测评分动态揭晓用 `live_sorting_leaderboard`；双机制对比用 `inequality_split` 与深色 `dark_polarity_bars`；数据增长/占比用 `metric_sparkline_hero` / `stacked_jar_meter`；多方案挑优用 `fanned_card_deck`；需求雷达扫描用 `radar_scan_targets`；比分翻牌/关键词大牌用 `led_scoreboard_banner`；长文档字段抽取用 `document_strip_extract`；高潮定论用 `magenta_interstitial` + `live_depth`（章节重磅切换可配 `transitionIn: "sunburst_wipe"`）；分支选择用 `router_branch`；路径总结用 `timeline_tube` + `summary_cta`；评论区引流资料包用 `keyword_comment_drawer`；最后 `1.0–1.8s` 用 `live_clean` 零包装真诚收尾。
 
 ### Step 3：人像呈现模式决策（极简圆角矩形蒙版 vs 3D 破框抠像）
 根据原片背景复杂度二选一（由 `plan.json` 是否提供 `video.matteSrc` 自动切换）：

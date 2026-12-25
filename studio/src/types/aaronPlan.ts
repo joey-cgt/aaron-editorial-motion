@@ -477,6 +477,148 @@ export interface MediaCollagePayload {
   targetAtSec?: number;
 }
 
+export interface AnnotatedPromptCardPayload {
+  kind: 'annotated_prompt_card';
+  stepNum?: string;
+  eyebrow?: string;
+  title?: string;
+  variant?: 'chat' | 'terminal';
+  footerHint?: string;
+  lines: Array<{
+    text: string;
+    highlight?: string;
+    annotation?: string;
+    revealAtSec?: number;
+  }>;
+  sendAtSec?: number;
+}
+
+export interface FunnelTubeConvergencePayload {
+  kind: 'funnel_tube_convergence';
+  eyebrow?: string;
+  titlePrefix: string;
+  titleItalic: string;
+  sources: Array<{
+    label: string;
+    badge?: string;
+    revealAtSec?: number;
+  }>;
+  targetTitle: string;
+  resultPill?: string;
+  resultAtSec?: number;
+}
+
+export interface LiveSortingLeaderboardPayload {
+  kind: 'live_sorting_leaderboard';
+  eyebrow?: string;
+  headerTitle: string;
+  items: Array<{
+    label: string;
+    score: number;
+    scoreText: string;
+    initialOrder: number; // 0..N-1 before sortAtSec
+    finalRank: number; // 0..N-1 after sortAtSec
+  }>;
+  sortAtSec: number;
+  sortTags?: string[];
+}
+
+export interface AuditSwitchMatrixPayload {
+  kind: 'audit_switch_matrix';
+  eyebrow?: string;
+  headerTitle: string;
+  cells: Array<{
+    label: string;
+    status: 'pass' | 'alert';
+    statusText: string;
+    activateAtSec?: number;
+  }>;
+}
+
+export interface MetricSparklineHeroPayload {
+  kind: 'metric_sparkline_hero';
+  sourceBadge?: string;
+  sourceValue?: string;
+  metricValue: number;
+  metricPrefix?: string;
+  metricSuffix?: string;
+  curvePoints: number[]; // normalized 0..100
+  caption?: string;
+}
+
+export interface FannedCardDeckPayload {
+  kind: 'fanned_card_deck';
+  deckBadge?: string;
+  cards: Array<{
+    num: string;
+    title: string;
+    detail?: string;
+  }>;
+  pickedIndex: number;
+  pickAtSec?: number;
+}
+
+export interface RadarScanTargetsPayload {
+  kind: 'radar_scan_targets';
+  topPill: string;
+  targets: Array<{
+    label: string;
+    angleDeg: number; // 0..360
+    radiusPct: number; // 25..88
+    revealAtSec?: number;
+  }>;
+}
+
+export interface StackedJarMeterPayload {
+  kind: 'stacked_jar_meter';
+  topBanner?: string;
+  layers: Array<{
+    label: string;
+    value: number;
+    revealAtSec?: number;
+  }>;
+  unitLabel: string;
+  summaryPill?: string;
+}
+
+export interface LedScoreboardBannerPayload {
+  kind: 'led_scoreboard_banner';
+  mode: 'scoreboard' | 'banner';
+  eyebrow?: string;
+  text: string;
+  leftLabel?: string;
+  rightLabel?: string;
+  scoreBefore?: string;
+  scoreAfter?: string;
+  flipAtSec?: number;
+  subBadge?: string;
+}
+
+export interface KeywordCommentDrawerPayload {
+  kind: 'keyword_comment_drawer';
+  triggerPill: string;
+  keyword: string;
+  typingStartSec?: number;
+  cardTitle: string;
+  resources: Array<{
+    num: string;
+    label: string;
+  }>;
+  expandAtSec?: number;
+}
+
+export interface DocumentStripExtractPayload {
+  kind: 'document_strip_extract';
+  eyebrow?: string;
+  cardTitle: string;
+  rows: Array<{
+    field: string;
+    values: string[];
+    highlight?: boolean;
+    revealAtSec?: number;
+  }>;
+}
+
 export interface CleanLivePayload {
   kind: 'clean_live';
   caption?: string;
@@ -508,6 +650,17 @@ export type ScenePayload =
   | PuzzleWhatWhyPayload
   | MediaShowcasePayload
   | MediaCollagePayload
+  | AnnotatedPromptCardPayload
+  | FunnelTubeConvergencePayload
+  | LiveSortingLeaderboardPayload
+  | AuditSwitchMatrixPayload
+  | MetricSparklineHeroPayload
+  | FannedCardDeckPayload
+  | RadarScanTargetsPayload
+  | StackedJarMeterPayload
+  | LedScoreboardBannerPayload
+  | KeywordCommentDrawerPayload
+  | DocumentStripExtractPayload
   | LiveDepthPayload
   | CleanLivePayload;
 
@@ -520,7 +673,7 @@ export interface AaronScene {
   hudActiveStep?: number; // 0-indexed active step in HudConfig
   hudCompletedSteps?: number[];
   hideHud?: boolean;
-  transitionIn?: 'cut' | 'slide_left' | 'zoom_in' | 'fade';
+  transitionIn?: 'cut' | 'slide_left' | 'zoom_in' | 'fade' | 'sunburst_wipe';
   payload: ScenePayload;
 }
 

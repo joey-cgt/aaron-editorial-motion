@@ -2,9 +2,11 @@
 
 所有场景均定义在 `plan.json` 的 `scenes[]` 数组中，每段场景声明 `startSec`、`endSec`、`themeMode`（`light | dark | interstitial | live_full`）、`portraitMode`（`none | popout_card | live_depth | live_clean`）、`hudActiveStep`、`hudCompletedSteps` 与 `payload`。
 
-## 27 种核心场景原语 + 3 种常驻 HUD 模式（含实时秒表）
+## 38 种核心场景原语 + 5 种场景转场 + 3 种常驻 HUD 模式（含实时秒表）
 
 > **HUD 模式（`hud.mode`）**：`top_steps`（顶部 3–4 步胶囊进度条，建议省略冗余英文 `eyebrow`，支持 `stopwatchTotalSec` 挂接 `#14` 实时倒计/正计秒表）｜`left_rail`（左侧 `01–0N` 流光珠竖轨）｜`right_tabs`（杂志特刊右侧边栏书签页签 + 顶部 `P.01` 期刊眉标，源自 `#12`）｜`none`。
+>
+> **入场转场（`scene.transitionIn`）**：`cut`（硬切，默认）｜`slide_left`（左滑推入）｜`zoom_in`（弹簧推进）｜`fade`（柔和淡入）｜**`sunburst_wipe`**（10 瓣几何放射快门，12 帧内以当前色板 `palette.darkBg` / `palette.accent` 交替扇叶高速旋开，适合重磅章节翻转、反转金句或高潮切换，**全片建议 1–2 次**避免视觉疲劳）。
 
 1. **`dual_sphere_flow`（双球流光隐喻）**
    - **适用**：开场 Hook 抛矛盾、划除旧门槛引出新方法（如 `零基础 → AI 做推文`）。
@@ -93,3 +95,36 @@
 27. **`media_collage`（素材三件套错落拼贴汇聚卡）**
     - **适用**：展示多份输入材料（如参考排版截图 + 客户原图 + 活动文案）依次飞入并汇聚至目标工具/动作。
     - **关键字段**：`titlePrefix`、`titleItalic`、`cards[]`（`num`/`label`/`imageSrc`/`objectPosition`/`revealAtSec`）、`targetPill`、`targetAtSec`。
+28. **`annotated_prompt_card`（手绘批注式 Prompt / 终端框）**
+    - **适用**：讲解提示词公式、AI 指令拆解、CLI 命令拆步教学，高亮局部关键词并弹出悬浮批注胶囊，支持点击发送按钮弹跳。
+    - **关键字段**：`stepNum`（可选大序号）、`title`、`variant`（`'chat' | 'terminal'`）、`lines[]`（`text`/`highlight`/`annotation`/`revealAtSec`）、`sendAtSec`、`footerHint`。
+29. **`funnel_tube_convergence`（多源信息漏斗管道汇聚）**
+    - **适用**：多渠道数据、多份参考素材或多重输入经贝塞尔发光导管汇聚成单一中枢/结论。
+    - **关键字段**：`titlePrefix`、`titleItalic`、`sources[]`（`label`/`badge`/`revealAtSec`，最多 6 项）、`targetTitle`、`resultPill`、`resultAtSec`。
+30. **`live_sorting_leaderboard`（动态重排热力排行榜）**
+    - **适用**：实测跑分、方案优劣对比或认知颠覆，卡片按 `initialOrder` 初始排列，在 `sortAtSec` 物理滑移重排至 `finalRank`，第 1 名点亮渐变热力条。
+    - **关键字段**：`headerTitle`、`items[]`（`label`/`score`/`scoreText`/`initialOrder`/`finalRank`）、`sortAtSec`、`sortTags[]`。
+31. **`audit_switch_matrix`（2.5D 拟物审计拨动开关矩阵）**
+    - **适用**：发布前硬指标核验、系统合规巡检、避坑清查，2×2 或 2×3 网格内拟物滑动开关逐一拨动并切换 `pass`（绿勾右拨）或 `alert`（强调色预警左拨）。
+    - **关键字段**：`headerTitle`、`cells[]`（`label`/`status: 'pass' | 'alert'`/`statusText`/`activateAtSec`）。
+32. **`metric_sparkline_hero`（巨型滚动数字 + 实时面积折线）**
+    - **适用**：核心收益、完播率、增长倍数等单一重磅数据揭晓，顶部来源徽章 + 巨型滚动数字 + 实时绘制的区域渐变折线与末端脉冲亮点。
+    - **关键字段**：`sourceBadge`、`sourceValue`、`metricValue`、`metricPrefix`、`metricSuffix`、`curvePoints[]`（`0–100` 归一化数组）、`caption`。
+33. **`fanned_card_deck`（扑克扇形卡组抽牌聚焦）**
+    - **适用**：从 3–7 套模板、模型、渠道或策略中“抽出一张王牌”，展开扇形牌堆后在 `pickAtSec` 抽离放大 `pickedIndex` 卡片并柔化其余背景牌。
+    - **关键字段**：`deckBadge`、`cards[]`（`num`/`title`/`detail`）、`pickedIndex`、`pickAtSec`。
+34. **`radar_scan_targets`（同心雷达 360° 扫描锁定）**
+    - **适用**：机会挖掘、需求扫描、竞品侦测与精准定位，同心圆雷达扇面 360° 持续扫描并在极坐标位置弹出锁定目标标签卡。
+    - **关键字段**：`topPill`、`targets[]`（`label`/`angleDeg`/`radiusPct`/`revealAtSec`）。
+35. **`stacked_jar_meter`（玻璃能量罐分层堆叠仪表）**
+    - **适用**：时间/产能/成本/价值累积可视化，分层色块依次落入磨砂玻璃罐中，右侧同步累加总数值与总结胶囊。
+    - **关键字段**：`topBanner`、`layers[]`（`label`/`value`/`revealAtSec`）、`unitLabel`、`summaryPill`。
+36. **`led_scoreboard_banner`（LED 点阵翻牌记分板 / 高亮横幅）**
+    - **适用**：`mode: "scoreboard"` 用于新旧方案/人机效率翻牌拉开比分（`scoreBefore` 在 `flipAtSec` 翻为 `scoreAfter`）；`mode: "banner"` 用于零成本、重磅口号或全屏大字横幅（长文案自动缩放不越界）。
+    - **关键字段**：`mode`（`'scoreboard' | 'banner'`）、`text`、`leftLabel`、`rightLabel`、`scoreBefore`、`scoreAfter`、`flipAtSec`、`subBadge`。
+37. **`keyword_comment_drawer`（关键词评论打字 + 资料包弹抽屉 CTA）**
+    - **适用**：片尾高转化引流（“评论区回复 XXX 领资料”），模拟打字光标输入关键词 -> 点亮发送按钮 -> 展开打包资料清单抽屉。
+    - **关键字段**：`triggerPill`、`keyword`、`typingStartSec`、`cardTitle`、`resources[]`（`num`/`label`）、`expandAtSec`。
+38. **`document_strip_extract`（长文档/合同字段胶囊抽取卡）**
+    - **适用**：把杂乱文档、长合同、调研报告或网页信息拆成结构化键值对胶囊，重点字段标记 `highlight: true` 以强调色反白突出。
+    - **关键字段**：`cardTitle`、`rows[]`（`field`/`values[]`/`highlight`/`revealAtSec`）。

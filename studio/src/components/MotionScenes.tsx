@@ -48,6 +48,19 @@ import {
 } from '../types/aaronPlan';
 import { FONT_MONO, FONT_SANS, FONT_SERIF_ITALIC, FONT_SONG } from '../utils/fonts';
 import { MediaCollageScene, MediaShowcaseScene } from './EditorialMediaScenes';
+import {
+  AnnotatedPromptCardScene,
+  AuditSwitchMatrixScene,
+  DocumentStripExtractScene,
+  FannedCardDeckScene,
+  FunnelTubeConvergenceScene,
+  KeywordCommentDrawerScene,
+  LedScoreboardBannerScene,
+  LiveSortingLeaderboardScene,
+  MetricSparklineHeroScene,
+  RadarScanTargetsScene,
+  StackedJarMeterScene,
+} from './ExtendedMotionScenes';
 
 interface CommonProps {
   palette: AaronPalette;
@@ -4331,6 +4344,28 @@ export const MotionSceneRenderer: React.FC<
       return <MediaShowcaseScene {...props} payload={payload} />;
     case 'media_collage':
       return <MediaCollageScene {...props} payload={payload} />;
+    case 'annotated_prompt_card':
+      return <AnnotatedPromptCardScene {...props} payload={payload} />;
+    case 'funnel_tube_convergence':
+      return <FunnelTubeConvergenceScene {...props} payload={payload} />;
+    case 'live_sorting_leaderboard':
+      return <LiveSortingLeaderboardScene {...props} payload={payload} />;
+    case 'audit_switch_matrix':
+      return <AuditSwitchMatrixScene {...props} payload={payload} />;
+    case 'metric_sparkline_hero':
+      return <MetricSparklineHeroScene {...props} payload={payload} />;
+    case 'fanned_card_deck':
+      return <FannedCardDeckScene {...props} payload={payload} />;
+    case 'radar_scan_targets':
+      return <RadarScanTargetsScene {...props} payload={payload} />;
+    case 'stacked_jar_meter':
+      return <StackedJarMeterScene {...props} payload={payload} />;
+    case 'led_scoreboard_banner':
+      return <LedScoreboardBannerScene {...props} payload={payload} />;
+    case 'keyword_comment_drawer':
+      return <KeywordCommentDrawerScene {...props} payload={payload} />;
+    case 'document_strip_extract':
+      return <DocumentStripExtractScene {...props} payload={payload} />;
     default:
       return null;
   }

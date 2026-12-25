@@ -12,8 +12,10 @@
   - `amazon-commerce`（亚马逊橙 × 深海墨蓝 × 石板蓝 × 云灰白）
   - `cobalt-executive` / `emerald-clarity` / `amber-editorial`
   - 支持在 `plan.json` 中通过 `paletteId` 一键切换，或用 `paletteOverride` 精准覆写单色。
-- **27 种交互动效与实操装裱原语**：
-  - 覆盖双球流光、路线蓝图、矢量 `≠` 对比管道、全屏高潮插卡、时间轴、总结收藏卡、仪表盘、竞马柱图等；
+- **38 种交互动效与实操装裱原语 + 5 种场景转场**：
+  - 覆盖双球流光、路线蓝图、矢量 `≠` 对比管道、全屏高潮插卡、时间轴、总结收藏卡、仪表盘、竞马柱图；
+  - 新增 **11 种高阶交互与数据动效原语（`#28–#38`）**：手绘批注式 Prompt 框、多源漏斗汇聚、动态重排热力排行榜、2.5D 拟物审计拨动开关矩阵、巨型滚动数字折线、扑克扇形抽牌、360° 同心雷达扫描、玻璃能量罐堆叠、LED 点阵翻牌记分板/横幅、关键词评论弹抽屉、长文档字段胶囊抽取；
+  - 新增 **`sunburst_wipe` 10 瓣几何放射快门转场**（100% 绑定当前色板自动换肤）；
   - 内置 **`media_showcase`（极简浏览器框 / 手机样机框 / 实付战报卡）** 与 **`media_collage`（素材三件套拼贴）**，无缝装裱真实操作录屏与截图，并强制 `<Sequence>` 局部时间轴隔离。
 - **双模式人像呈现**：
   - **极简圆角矩形蒙版（推荐）**：省略 `video.matteSrc` 自动切换为四边大圆角悬浮人像框 + 头顶前景磨砂玻璃高亮卡，零毛边、零闪烁、完整露出胸肩，渲染提速 35%+；
@@ -30,7 +32,7 @@ aaron-editorial-motion/
 ├── SKILL.md                  # Agent Skill 核心工作流与硬约束规范
 ├── references/
 │   ├── visual-system.md      # 7 套色板、3:4/9:16 几何规范与文字减法原则
-│   └── scene-primitives-catalog.md  # 27 种场景原语与 plan.json Schema 手册
+│   └── scene-primitives-catalog.md  # 38 种场景原语、5 种转场与 plan.json Schema 手册
 ├── styles/
 │   └── registry.json         # 多色板主题注册表
 ├── scripts/

@@ -23,7 +23,7 @@ import { SfxTrack } from '../components/SfxTrack';
 export const AaronEditorialComposition: React.FC<AaronEditorialPlan> = (plan) => {
   useAaronFonts();
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
   const sec = frame / fps;
 
   const palette = resolveAaronPalette(plan.paletteId, plan.paletteOverride);
@@ -130,6 +130,39 @@ export const AaronEditorialComposition: React.FC<AaronEditorialPlan> = (plan) =>
         nextIsPopout={nextScene?.portraitMode === 'popout_card'}
         crop={plan.video.crop}
       />
+
+      {/* Optional Geometric Radial Sunburst Shutter Wipe Transition (#12) */}
+      {currentScene.transitionIn === 'sunburst_wipe' && sceneFrame < 12 ? (() => {
+        const p = interpolate(sceneFrame, [0, 11], [0, 1], { extrapolateRight: 'clamp' });
+        const blades = 10;
+        const cx = width / 2;
+        const cy = height / 2;
+        const maxR = Math.hypot(width, height);
+        const bladeHalfSpan = ((1 - p) * (Math.PI / blades)) * 0.96;
+        const spinOffset = p * 0.35;
+        return (
+          <AbsoluteFill style={{ pointerEvents: 'none', zIndex: 55 }}>
+            <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+              {Array.from({ length: blades }).map((_, bi) => {
+                const centerAngle = (bi * 2 * Math.PI) / blades + spinOffset;
+                const a1 = centerAngle - bladeHalfSpan;
+                const a2 = centerAngle + bladeHalfSpan;
+                const x1 = cx + Math.cos(a1) * maxR;
+                const y1 = cy + Math.sin(a1) * maxR;
+                const x2 = cx + Math.cos(a2) * maxR;
+                const y2 = cy + Math.sin(a2) * maxR;
+                return (
+                  <polygon
+                    key={bi}
+                    points={`${cx},${cy} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`}
+                    fill={bi % 2 === 0 ? palette.darkBg : palette.accent}
+                  />
+                );
+              })}
+            </svg>
+          </AbsoluteFill>
+        );
+      })() : null}
 
       {/* Dual-Track Tri-Polarity Single-Line Subtitle Track */}
       <AaronSubtitleTrack
