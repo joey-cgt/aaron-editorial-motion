@@ -1,0 +1,27 @@
+# Private user projects, raw footage, rendered MP4s & QA sheets
+projects/
+studio/public/media/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.mp3
+
+# Keep curated SFX WAVs under studio/public/sfx/, ignore any other audio
+*.wav
+!studio/public/sfx/*.wav
+
+# Node / Remotion build artifacts
+studio/node_modules/
+studio/build/
+.remotion/
+
+# Python & model caches
+.venv/
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

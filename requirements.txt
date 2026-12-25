@@ -1,0 +1,8 @@
+torch
+transformers
+modelscope
+qwen-asr
+soundfile
+opencv-python
+pillow
+numpy
