@@ -155,7 +155,7 @@ export const AaronEditorialComposition: React.FC<AaronEditorialPlan> = (plan) =>
                   <polygon
                     key={bi}
                     points={`${cx},${cy} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`}
-                    fill={bi % 2 === 0 ? palette.darkBg : palette.accent}
+                    fill={bi % 2 === 0 ? palette.darkBg : palette.accentBright}
                   />
                 );
               })}

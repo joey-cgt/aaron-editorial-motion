@@ -588,6 +588,13 @@ export const LiveSortingLeaderboardScene: React.FC<
                   fontSize: 28,
                   fontWeight: 900,
                   color: isTop ? '#FFFFFF' : isDark ? palette.accentBright : palette.accent,
+                  ...(isTop
+                    ? {
+                        padding: '4px 14px',
+                        borderRadius: 12,
+                        backgroundColor: 'rgba(0,0,0,0.42)',
+                      }
+                    : {}),
                 }}
               >
                 {item.scoreText}
