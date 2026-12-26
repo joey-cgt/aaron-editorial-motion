@@ -474,6 +474,12 @@ const RoadmapGrid: React.FC<CommonProps & { payload: RoadmapGridPayload }> = ({
   fps,
 }) => {
   const isDark = themeMode === 'dark';
+  const isCompact = portraitMode === 'popout_card';
+  const isMinimal = !payload.cards.some(
+    (c) => Boolean(c.sub && c.sub.trim()) || Boolean(c.badge && c.badge.trim())
+  );
+  const highlightBorderColor = isDark ? palette.accentBright : palette.accent;
+
   return (
     <StageBox portraitMode={portraitMode}>
       <EditorialHeading
@@ -482,14 +488,17 @@ const RoadmapGrid: React.FC<CommonProps & { payload: RoadmapGridPayload }> = ({
         italic={payload.titleItalic}
         palette={palette}
         isDark={isDark}
-        compact={portraitMode === 'popout_card'}
+        compact={isCompact}
       />
       <div
         style={{
-          width: '100%',
+          width: isMinimal ? 'auto' : '100%',
+          minWidth: isMinimal ? (isCompact ? 540 : 660) : undefined,
+          maxWidth: '100%',
+          boxSizing: 'border-box',
           display: 'flex',
           flexDirection: 'column',
-          gap: 20,
+          gap: isMinimal ? (isCompact ? 20 : 28) : 20,
         }}
       >
         {payload.cards.map((c, idx) => {
@@ -508,14 +517,19 @@ const RoadmapGrid: React.FC<CommonProps & { payload: RoadmapGridPayload }> = ({
             <div
               key={c.num}
               style={{
+                boxSizing: 'border-box',
                 display: 'flex',
                 alignItems: 'center',
-                gap: 24,
-                padding: '24px 30px',
-                borderRadius: 28,
+                gap: isMinimal ? (isCompact ? 24 : 32) : 24,
+                padding: isMinimal
+                  ? isCompact
+                    ? '24px 40px'
+                    : '34px 52px'
+                  : '24px 30px',
+                borderRadius: isMinimal ? (isCompact ? 28 : 34) : 28,
                 backgroundColor: isDark ? palette.cardDarkBg : palette.cardLightBg,
                 border: c.highlight
-                  ? `3px solid ${palette.accent}`
+                  ? `3px solid ${highlightBorderColor}`
                   : `2px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
                 boxShadow: c.highlight
                   ? `0 16px 38px ${palette.accentSoft}`
@@ -528,10 +542,10 @@ const RoadmapGrid: React.FC<CommonProps & { payload: RoadmapGridPayload }> = ({
                 style={{
                   fontFamily: FONT_SERIF_ITALIC,
                   fontStyle: 'italic',
-                  fontSize: 54,
+                  fontSize: isMinimal ? (isCompact ? 62 : 80) : 54,
                   fontWeight: 700,
                   color: isDark ? palette.accentBright : palette.accent,
-                  minWidth: 74,
+                  minWidth: isMinimal ? (isCompact ? 78 : 100) : 74,
                   lineHeight: 1,
                 }}
               >
@@ -541,8 +555,16 @@ const RoadmapGrid: React.FC<CommonProps & { payload: RoadmapGridPayload }> = ({
                 <div
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: c.sub ? 34 : 40,
-                    fontWeight: 800,
+                    fontSize: isMinimal
+                      ? isCompact
+                        ? 50
+                        : 60
+                      : c.sub
+                        ? 34
+                        : 40,
+                    fontWeight: isMinimal ? 900 : 800,
+                    letterSpacing: isMinimal ? '0.015em' : 'normal',
+                    lineHeight: 1.18,
                     color: isDark ? palette.inkDark : palette.inkLight,
                   }}
                 >

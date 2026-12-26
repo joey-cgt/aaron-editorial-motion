@@ -13,7 +13,7 @@
    - **关键字段**：`leftTitle`/`leftSub`（建议置空做减法）、`rightTitle`/`rightSub`（建议置空）、`topPill`、`strikeAtSec`（触发强调色斜线划除旧命题，中心徽章自动切换为清晰矢量 `<ArrowRight />`，绝不使用易错位的斜体 `≠` 字符）、`verdictPill`/`verdictAtSec`（弹出反转深底定论）。
 2. **`roadmap_grid`（编号路线总览卡）**
    - **适用**：给出全片 `01 / 02 / 03` 框架总纲或工具组合，建立留存预期。
-   - **关键字段**：`titlePrefix`、`titleItalic`、`cards[]`（含 `num`、`title`、`sub`（留空时主标题自动放大至 `40px`）、`badge`、`highlight`、`revealAtSec`——**首张卡片 `revealAtSec` 应紧贴场景起点 `+0.25s`，杜绝开场空屏等待**）。
+   - **关键字段**：`titlePrefix`、`titleItalic`、`cards[]`（含 `num`、`title`、`sub`、`badge`、`highlight`、`revealAtSec`——**当全部卡片省略 `sub`/`badge` 做文字减法时，自动切换为居中紧凑自适应宽度，序号放大至 `80px`、主标题放大至 `60px`，深色画布高亮卡改用 `palette.accentBright` 发光描边**；首张卡片 `revealAtSec` 应紧贴场景起点 `+0.25s`，杜绝开场空屏等待）。
 3. **`checkpoint_gates`（透视安检门与斜纹拦杆）**
    - **适用**：现实门槛校验、避坑筛查、多条件把关（支持 `gateState: "locked"` 震动拒行 或 `"lift"` 82° 抬杆放行）。
    - **关键字段**：`gateNumber`、`gateLabel`、`gateState`、`actionAtSec`、`items[]`（`reject`/`pass`）、`verdictBadge`、`taskCardTitle`。
