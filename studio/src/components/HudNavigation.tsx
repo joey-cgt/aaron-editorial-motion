@@ -168,8 +168,8 @@ export const HudNavigation: React.FC<Props> = ({
               >
                 <div
                   style={{
-                    width: 26,
-                    height: 26,
+                    width: 30,
+                    height: 30,
                     borderRadius: 999,
                     backgroundColor: isDone
                       ? 'rgba(255,255,255,0.24)'
@@ -183,17 +183,17 @@ export const HudNavigation: React.FC<Props> = ({
                     justifyContent: 'center',
                     color: isDone || isActive ? '#FFFFFF' : textCol,
                     fontFamily: FONT_MONO,
-                    fontSize: 15,
-                    fontWeight: 700,
+                    fontSize: 18,
+                    fontWeight: 800,
                   }}
                 >
-                  {isDone ? <Check size={15} strokeWidth={3} /> : st.num}
+                  {isDone ? <Check size={17} strokeWidth={3} /> : st.num}
                 </div>
                 <span
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 22,
-                    fontWeight: isActive || isDone ? 700 : 500,
+                    fontSize: 25,
+                    fontWeight: isActive || isDone ? 800 : 600,
                     color: textCol,
                     whiteSpace: 'nowrap',
                   }}

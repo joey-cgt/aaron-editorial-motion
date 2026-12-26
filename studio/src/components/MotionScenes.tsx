@@ -154,7 +154,7 @@ const EditorialHeading: React.FC<{
       <div
         style={{
           fontFamily: FONT_MONO,
-          fontSize: 20,
+          fontSize: 24,
           letterSpacing: '0.20em',
           textTransform: 'uppercase',
           color: isDark ? palette.accentBright : palette.accent,
@@ -259,7 +259,7 @@ const DualSphereFlow: React.FC<CommonProps & { payload: DualSphereFlowPayload }>
         <div
           style={{
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 24,
             letterSpacing: '0.2em',
             color: palette.accent,
             fontWeight: 700,
@@ -365,7 +365,7 @@ const DualSphereFlow: React.FC<CommonProps & { payload: DualSphereFlowPayload }>
             <div
               style={{
                 fontFamily: FONT_SANS,
-                fontSize: 22,
+                fontSize: 26,
                 fontWeight: 700,
                 color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
               }}
@@ -449,7 +449,7 @@ const DualSphereFlow: React.FC<CommonProps & { payload: DualSphereFlowPayload }>
             <div
               style={{
                 fontFamily: FONT_SANS,
-                fontSize: 22,
+                fontSize: 26,
                 fontWeight: 700,
                 color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
               }}
@@ -574,7 +574,7 @@ const RoadmapGrid: React.FC<CommonProps & { payload: RoadmapGridPayload }> = ({
                   <div
                     style={{
                       fontFamily: FONT_SANS,
-                      fontSize: 23,
+                      fontSize: 26,
                       fontWeight: 500,
                       color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
                     }}
@@ -591,7 +591,7 @@ const RoadmapGrid: React.FC<CommonProps & { payload: RoadmapGridPayload }> = ({
                     backgroundColor: c.highlight ? palette.accent : palette.accentSoft,
                     color: c.highlight ? '#FFFFFF' : isDark ? palette.accentBright : palette.accent,
                     fontFamily: FONT_SANS,
-                    fontSize: 21,
+                    fontSize: 26,
                     fontWeight: 700,
                     whiteSpace: 'nowrap',
                   }}
@@ -748,7 +748,7 @@ const CheckpointGates: React.FC<CommonProps & { payload: CheckpointGatesPayload 
               alignItems: 'center',
               justifyContent: 'center',
               fontFamily: FONT_MONO,
-              fontSize: 22,
+              fontSize: 26,
             }}
           >
             {payload.gateNumber}
@@ -798,7 +798,7 @@ const CheckpointGates: React.FC<CommonProps & { payload: CheckpointGatesPayload 
                   <span
                     style={{
                       fontFamily: FONT_MONO,
-                      fontSize: 19,
+                      fontSize: 24,
                       color: palette.accentBright,
                       fontWeight: 700,
                       letterSpacing: '0.12em',
@@ -918,7 +918,7 @@ const CheckpointGates: React.FC<CommonProps & { payload: CheckpointGatesPayload 
             <span
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: 17,
+                fontSize: 24,
                 color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
               }}
             >
@@ -986,11 +986,12 @@ const InequalitySplit: React.FC<CommonProps & { payload: InequalitySplitPayload 
     <div
       style={{
         flex: 1,
-        padding: '30px 24px',
-        borderRadius: 30,
+        boxSizing: 'border-box',
+        padding: '32px 24px',
+        borderRadius: 32,
         backgroundColor: isDark ? palette.cardDarkBg : palette.cardLightBg,
         border: active
-          ? `3px solid ${palette.accent}`
+          ? `3px solid ${isDark ? palette.accentBright : palette.accent}`
           : `2px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
         boxShadow: active
           ? `0 18px 42px ${palette.accentSoft}`
@@ -999,15 +1000,15 @@ const InequalitySplit: React.FC<CommonProps & { payload: InequalitySplitPayload 
         flexDirection: 'column',
         alignItems: 'center',
         textAlign: 'center',
-        gap: 16,
+        gap: 18,
         opacity: interpolate(prog, [0, 1], [0.35, 1]),
         transform: `translateY(${interpolate(prog, [0, 1], [22, 0])}px)`,
       }}
     >
       <div
         style={{
-          width: 78,
-          height: 78,
+          width: 82,
+          height: 82,
           borderRadius: 24,
           backgroundColor: active ? palette.accentSoft : 'rgba(120,100,115,0.10)',
           color: isDark ? palette.accentBright : palette.accent,
@@ -1022,7 +1023,7 @@ const InequalitySplit: React.FC<CommonProps & { payload: InequalitySplitPayload 
         <div
           style={{
             fontFamily: FONT_MONO,
-            fontSize: 22,
+            fontSize: 26,
             fontWeight: 800,
             letterSpacing: '0.12em',
             color: isDark ? palette.accentBright : palette.accent,
@@ -1034,10 +1035,10 @@ const InequalitySplit: React.FC<CommonProps & { payload: InequalitySplitPayload 
       <div
         style={{
           fontFamily: FONT_SANS,
-          fontSize: card.sub ? 34 : 40,
+          fontSize: card.sub ? 38 : 46,
           fontWeight: 900,
           color: isDark ? '#FFFFFF' : palette.inkLight,
-          lineHeight: 1.25,
+          lineHeight: 1.22,
         }}
       >
         {card.title}
@@ -1046,7 +1047,7 @@ const InequalitySplit: React.FC<CommonProps & { payload: InequalitySplitPayload 
         <div
           style={{
             fontFamily: FONT_SANS,
-            fontSize: 22,
+            fontSize: 26,
             color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
             lineHeight: 1.35,
           }}
@@ -1094,13 +1095,13 @@ const InequalitySplit: React.FC<CommonProps & { payload: InequalitySplitPayload 
       {card.rewardPill ? (
         <div
           style={{
-            padding: '12px 22px',
+            padding: '14px 26px',
             borderRadius: 999,
             backgroundColor: active ? palette.accent : 'rgba(140,120,135,0.18)',
             color: '#FFFFFF',
             fontFamily: FONT_SANS,
-            fontSize: 26,
-            fontWeight: 800,
+            fontSize: 32,
+            fontWeight: 900,
             display: 'flex',
             alignItems: 'center',
             gap: 8,
@@ -1169,7 +1170,7 @@ const InequalitySplit: React.FC<CommonProps & { payload: InequalitySplitPayload 
             backgroundColor: isDark ? palette.darkPillBg : palette.inkLight,
             color: isDark ? palette.darkPillText : '#FFFFFF',
             fontFamily: FONT_SANS,
-            fontSize: 32,
+            fontSize: 36,
             fontWeight: 900,
             transform: `scale(${interpolate(bannerP, [0, 1], [0.85, 1])})`,
             opacity: bannerP,
@@ -1261,7 +1262,7 @@ const DarkPolarityBars: React.FC<CommonProps & { payload: DarkPolarityBarsPayloa
                       : 'rgba(255,255,255,0.12)',
                     color: '#FFFFFF',
                     fontFamily: FONT_SANS,
-                    fontSize: 22,
+                    fontSize: 26,
                     fontWeight: 700,
                   }}
                 >
@@ -1294,7 +1295,7 @@ const DarkPolarityBars: React.FC<CommonProps & { payload: DarkPolarityBarsPayloa
               <div
                 style={{
                   fontFamily: FONT_SANS,
-                  fontSize: 23,
+                  fontSize: 26,
                   color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
                 }}
               >
@@ -1701,7 +1702,7 @@ const RouterBranch: React.FC<CommonProps & { payload: RouterBranchPayload }> = (
               <span
                 style={{
                   fontFamily: FONT_MONO,
-                  fontSize: 19,
+                  fontSize: 24,
                   fontWeight: 700,
                   color: palette.accent,
                 }}
@@ -1785,6 +1786,9 @@ const TimelineTube: React.FC<CommonProps & { payload: TimelineTubePayload }> = (
   fps,
 }) => {
   const isDark = themeMode === 'dark';
+  const isMinimal = !payload.steps.some(
+    (st) => Boolean(st.sub && st.sub.trim()) || Boolean(st.badge && st.badge.trim())
+  );
   const showCross =
     payload.crossNote &&
     (payload.crossNote.atSec === undefined || globalSec >= payload.crossNote.atSec);
@@ -1807,7 +1811,17 @@ const TimelineTube: React.FC<CommonProps & { payload: TimelineTubePayload }> = (
         compact={portraitMode === 'popout_card'}
       />
 
-      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <div
+        style={{
+          width: isMinimal ? 'auto' : '100%',
+          minWidth: isMinimal ? 640 : undefined,
+          maxWidth: '100%',
+          boxSizing: 'border-box',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 18,
+        }}
+      >
         {payload.steps.map((st, idx) => {
           const lf =
             st.revealAtSec !== undefined
@@ -1824,15 +1838,16 @@ const TimelineTube: React.FC<CommonProps & { payload: TimelineTubePayload }> = (
             <React.Fragment key={st.num}>
               <div
                 style={{
+                  boxSizing: 'border-box',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 22,
-                  padding: '24px 28px',
-                  borderRadius: 28,
+                  gap: isMinimal ? 28 : 22,
+                  padding: isMinimal ? '30px 44px' : '24px 28px',
+                  borderRadius: 30,
                   backgroundColor: isDark ? palette.cardDarkBg : palette.cardLightBg,
                   border: isCrossed
                     ? `2px dashed ${isDark ? 'rgba(255,255,255,0.22)' : '#C8BCC2'}`
-                    : `3px solid ${palette.accent}`,
+                    : `3px solid ${isDark ? palette.accentBright : palette.accent}`,
                   opacity: visible ? (isCrossed ? 0.68 * p : p) : 0,
                   transform: `translateY(${interpolate(p, [0, 1], [24, 0])}px)`,
                   boxShadow: isCrossed ? 'none' : `0 14px 34px ${palette.accentSoft}`,
@@ -1840,8 +1855,8 @@ const TimelineTube: React.FC<CommonProps & { payload: TimelineTubePayload }> = (
               >
                 <div
                   style={{
-                    width: 64,
-                    height: 64,
+                    width: isMinimal ? 72 : 64,
+                    height: isMinimal ? 72 : 64,
                     borderRadius: 20,
                     backgroundColor: isCrossed ? 'rgba(140,120,130,0.18)' : palette.accent,
                     color: '#FFFFFF',
@@ -1849,19 +1864,19 @@ const TimelineTube: React.FC<CommonProps & { payload: TimelineTubePayload }> = (
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontFamily: FONT_MONO,
-                    fontSize: 28,
+                    fontSize: 30,
                     fontWeight: 900,
                     flexShrink: 0,
                   }}
                 >
-                  {isCrossed ? <X size={30} strokeWidth={3} /> : <GraduationCap size={32} />}
+                  {isCrossed ? <X size={34} strokeWidth={3} /> : <GraduationCap size={34} />}
                 </div>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
                   <div
                     style={{
                       fontFamily: FONT_SANS,
-                      fontSize: st.sub ? 34 : 38,
-                      fontWeight: 800,
+                      fontSize: isMinimal ? 52 : st.sub ? 36 : 42,
+                      fontWeight: 900,
                       color: isDark ? '#FFFFFF' : palette.inkLight,
                       textDecoration: isCrossed ? 'line-through' : 'none',
                     }}
@@ -1872,7 +1887,7 @@ const TimelineTube: React.FC<CommonProps & { payload: TimelineTubePayload }> = (
                     <div
                       style={{
                         fontFamily: FONT_SANS,
-                        fontSize: 23,
+                        fontSize: 26,
                         color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
                       }}
                     >
@@ -1883,12 +1898,12 @@ const TimelineTube: React.FC<CommonProps & { payload: TimelineTubePayload }> = (
                 {st.badge ? (
                   <div
                     style={{
-                      padding: '8px 18px',
+                      padding: '8px 20px',
                       borderRadius: 999,
                       backgroundColor: isCrossed ? palette.danger : palette.accentSoft,
-                      color: isCrossed ? '#FFFFFF' : palette.accent,
+                      color: isCrossed ? '#FFFFFF' : isDark ? palette.accentBright : palette.accent,
                       fontFamily: FONT_SANS,
-                      fontSize: 21,
+                      fontSize: 26,
                       fontWeight: 800,
                       whiteSpace: 'nowrap',
                     }}
@@ -1924,7 +1939,7 @@ const TimelineTube: React.FC<CommonProps & { payload: TimelineTubePayload }> = (
               backgroundColor: palette.accent,
               color: '#FFFFFF',
               fontFamily: FONT_SANS,
-              fontSize: 28,
+              fontSize: 32,
               fontWeight: 800,
               display: 'flex',
               alignItems: 'center',
@@ -1970,14 +1985,15 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
       <div
         style={{
           width: '100%',
-          padding: '32px 34px',
+          boxSizing: 'border-box',
+          padding: '32px 36px',
           borderRadius: 34,
           backgroundColor: isDark ? palette.cardDarkBg : '#FFFFFF',
           border: `2.5px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
           boxShadow: '0 20px 50px rgba(24, 12, 22, 0.10)',
           display: 'flex',
           flexDirection: 'column',
-          gap: 20,
+          gap: 22,
           transform: `scale(${interpolate(enter, [0, 1], [0.92, 1])})`,
           opacity: enter,
         }}
@@ -1997,9 +2013,9 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
               <span
                 style={{
                   fontFamily: FONT_MONO,
-                  fontSize: 18,
+                  fontSize: 24,
                   letterSpacing: '0.18em',
-                  color: palette.accent,
+                  color: isDark ? palette.accentBright : palette.accent,
                   fontWeight: 700,
                 }}
               >
@@ -2009,7 +2025,7 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
             <span
               style={{
                 fontFamily: FONT_SANS,
-                fontSize: 34,
+                fontSize: 42,
                 fontWeight: 900,
                 color: isDark ? '#FFFFFF' : palette.inkLight,
               }}
@@ -2019,11 +2035,11 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
           </div>
           <div
             style={{
-              width: 58,
-              height: 58,
+              width: 62,
+              height: 62,
               borderRadius: 18,
               backgroundColor: saved ? palette.accent : palette.accentSoft,
-              color: saved ? '#FFFFFF' : palette.accent,
+              color: saved ? '#FFFFFF' : isDark ? palette.accentBright : palette.accent,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -2031,7 +2047,7 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
               boxShadow: saved ? `0 8px 22px ${palette.accentSoft}` : 'none',
             }}
           >
-            <Bookmark size={30} fill={saved ? '#FFFFFF' : 'none'} />
+            <Bookmark size={32} fill={saved ? '#FFFFFF' : 'none'} />
           </div>
         </div>
 
@@ -2048,15 +2064,15 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 18,
+                gap: 20,
                 opacity: p,
                 transform: `translateX(${interpolate(p, [0, 1], [-18, 0])}px)`,
               }}
             >
               <div
                 style={{
-                  width: 44,
-                  height: 44,
+                  width: 48,
+                  height: 48,
                   borderRadius: 14,
                   backgroundColor: palette.accent,
                   color: '#FFFFFF',
@@ -2064,7 +2080,7 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontFamily: FONT_MONO,
-                  fontSize: 22,
+                  fontSize: 26,
                   fontWeight: 900,
                   flexShrink: 0,
                 }}
@@ -2075,8 +2091,8 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
                 <div
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: it.sub ? 28 : 34,
-                    fontWeight: 800,
+                    fontSize: it.sub ? 34 : 42,
+                    fontWeight: 900,
                     color: isDark ? '#FFFFFF' : palette.inkLight,
                   }}
                 >
@@ -2086,7 +2102,7 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
                   <div
                     style={{
                       fontFamily: FONT_SANS,
-                      fontSize: 21,
+                      fontSize: 26,
                       color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
                     }}
                   >
@@ -2094,7 +2110,7 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
                   </div>
                 ) : null}
               </div>
-              <Check size={26} color={palette.accent} strokeWidth={3} />
+              <Check size={30} color={isDark ? palette.accentBright : palette.accent} strokeWidth={3} />
             </div>
           );
         })}
@@ -2113,7 +2129,7 @@ const SummaryCta: React.FC<CommonProps & { payload: SummaryCtaPayload }> = ({
             <span
               style={{
                 fontFamily: FONT_SANS,
-                fontSize: 22,
+                fontSize: 26,
                 fontWeight: 700,
                 color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
               }}
@@ -2220,7 +2236,7 @@ const DualGauges: React.FC<CommonProps & { payload: DualGaugesPayload }> = ({
                   justifyContent: 'space-between',
                   padding: '0 12px',
                   fontFamily: FONT_SANS,
-                  fontSize: 20,
+                  fontSize: 24,
                   fontWeight: 700,
                 }}
               >
@@ -2275,7 +2291,7 @@ const CautionBarChart: React.FC<CommonProps & { payload: CautionBarChartPayload 
         <div
           style={{
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 24,
             letterSpacing: '0.18em',
             color: palette.accent,
             fontWeight: 700,
@@ -2353,7 +2369,7 @@ const CautionBarChart: React.FC<CommonProps & { payload: CautionBarChartPayload 
                     backgroundColor: palette.accent,
                     color: '#FFFFFF',
                     fontFamily: FONT_SANS,
-                    fontSize: 22,
+                    fontSize: 26,
                     fontWeight: 800,
                     opacity: bp,
                   }}
@@ -2605,7 +2621,7 @@ const VerdictScorecard: React.FC<CommonProps & { payload: VerdictScorecardPayloa
             <span
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: 20,
+                fontSize: 24,
                 letterSpacing: '0.16em',
                 fontWeight: 800,
                 color: active
@@ -2667,7 +2683,7 @@ const EssayRedlineDiff: React.FC<CommonProps & { payload: EssayRedlineDiffPayloa
           style={{
             alignSelf: 'flex-start',
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 24,
             letterSpacing: '0.2em',
             color: palette.accentBright,
             fontWeight: 700,
@@ -2807,7 +2823,7 @@ const ParallelProgressBoard: React.FC<
             <div
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: 18,
+                fontSize: 26,
                 letterSpacing: '0.18em',
                 color: palette.accentBright,
                 marginBottom: 8,
@@ -2870,7 +2886,7 @@ const ParallelProgressBoard: React.FC<
                       backgroundColor: palette.accentSoft,
                       color: palette.accentBright,
                       fontFamily: FONT_MONO,
-                      fontSize: 19,
+                      fontSize: 26,
                       fontWeight: 800,
                     }}
                   >
@@ -2879,7 +2895,7 @@ const ParallelProgressBoard: React.FC<
                   <span
                     style={{
                       fontFamily: FONT_SANS,
-                      fontSize: 26,
+                      fontSize: 31,
                       fontWeight: 800,
                       color: isDark ? '#FFFFFF' : palette.inkLight,
                     }}
@@ -2890,7 +2906,7 @@ const ParallelProgressBoard: React.FC<
                 <span
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 22,
+                    fontSize: 28,
                     fontWeight: 800,
                     color: done ? palette.accentBright : palette.inkDarkMuted,
                   }}
@@ -2931,7 +2947,7 @@ const ParallelProgressBoard: React.FC<
             backgroundColor: '#FFFFFF',
             color: palette.inkLight,
             fontFamily: FONT_SANS,
-            fontSize: 24,
+            fontSize: 29,
             fontWeight: 800,
             boxShadow: '0 12px 30px rgba(0,0,0,0.32)',
             opacity: tipP,
@@ -2994,7 +3010,7 @@ const StatusTimelineBars: React.FC<
           <span
             style={{
               fontFamily: FONT_MONO,
-              fontSize: 20,
+              fontSize: 26,
               letterSpacing: '0.18em',
               color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
               fontWeight: 700,
@@ -3009,7 +3025,7 @@ const StatusTimelineBars: React.FC<
               backgroundColor: palette.accentSoft,
               color: palette.accent,
               fontFamily: FONT_MONO,
-              fontSize: 19,
+              fontSize: 26,
               fontWeight: 800,
             }}
           >
@@ -3034,7 +3050,7 @@ const StatusTimelineBars: React.FC<
                   <div
                     style={{
                       fontFamily: FONT_SANS,
-                      fontSize: 26,
+                      fontSize: 31,
                       fontWeight: 900,
                       color: isDark ? '#FFFFFF' : palette.inkLight,
                     }}
@@ -3044,7 +3060,7 @@ const StatusTimelineBars: React.FC<
                   <div
                     style={{
                       fontFamily: FONT_MONO,
-                      fontSize: 16,
+                      fontSize: 24,
                       color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
                     }}
                   >
@@ -3112,7 +3128,7 @@ const StatusTimelineBars: React.FC<
               backgroundColor: palette.inkLight,
               color: '#FFFFFF',
               fontFamily: FONT_SANS,
-              fontSize: 26,
+              fontSize: 31,
               fontWeight: 800,
               opacity: sp,
               transform: `scale(${interpolate(sp, [0, 1], [0.85, 1])})`,
@@ -3217,7 +3233,7 @@ const PowerLadderRank: React.FC<CommonProps & { payload: PowerLadderRankPayload 
                   style={{
                     position: 'relative',
                     fontFamily: FONT_SANS,
-                    fontSize: 27,
+                    fontSize: 32,
                     fontWeight: 800,
                     color: isDark ? '#FFFFFF' : palette.inkLight,
                     filter: isUnlocked ? 'none' : 'blur(7px)',
@@ -3234,7 +3250,7 @@ const PowerLadderRank: React.FC<CommonProps & { payload: PowerLadderRankPayload 
                     backgroundColor: isTopLatest ? palette.accent : palette.accentSoft,
                     color: isTopLatest ? '#FFFFFF' : palette.accent,
                     fontFamily: FONT_MONO,
-                    fontSize: 19,
+                    fontSize: 26,
                     fontWeight: 800,
                   }}
                 >
@@ -3289,7 +3305,7 @@ const GrowthCurveChart: React.FC<
               <div
                 style={{
                   fontFamily: FONT_MONO,
-                  fontSize: 18,
+                  fontSize: 24,
                   color: palette.accent,
                   letterSpacing: '0.16em',
                   marginBottom: 4,
@@ -3514,7 +3530,7 @@ const SpotlightTree: React.FC<CommonProps & { payload: SpotlightTreePayload }> =
                         border: `1.5px solid ${palette.cardDarkBorder}`,
                         color: '#F6E8F1',
                         fontFamily: FONT_SANS,
-                        fontSize: 21,
+                        fontSize: 26,
                         fontWeight: 600,
                         textAlign: 'center',
                       }}
@@ -3532,7 +3548,7 @@ const SpotlightTree: React.FC<CommonProps & { payload: SpotlightTreePayload }> =
               style={{
                 marginTop: 12,
                 fontFamily: FONT_MONO,
-                fontSize: 20,
+                fontSize: 24,
                 letterSpacing: '0.2em',
                 color: palette.inkDarkMuted,
               }}
@@ -3639,7 +3655,7 @@ const InteractivePollCta: React.FC<
           <div
             style={{
               fontFamily: FONT_SANS,
-              fontSize: 21,
+              fontSize: 26,
               color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
             }}
           >
@@ -3675,7 +3691,7 @@ const IsometricLayerStack: React.FC<
             backgroundColor: palette.accentSoft,
             color: palette.accent,
             fontFamily: FONT_SANS,
-            fontSize: 24,
+            fontSize: 29,
             fontWeight: 800,
             marginBottom: 24,
           }}
@@ -3699,7 +3715,7 @@ const IsometricLayerStack: React.FC<
             <span
               style={{
                 fontFamily: FONT_MONO,
-                fontSize: 17,
+                fontSize: 24,
                 fontWeight: 700,
                 color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
               }}
@@ -3727,7 +3743,7 @@ const IsometricLayerStack: React.FC<
                 }}
               />
             </div>
-            <span style={{ fontFamily: FONT_MONO, fontSize: 16, color: palette.accent }}>0</span>
+            <span style={{ fontFamily: FONT_MONO, fontSize: 24, color: palette.accent }}>0</span>
           </div>
         ) : null}
 
@@ -3803,7 +3819,7 @@ const IsometricLayerStack: React.FC<
                   <span
                     style={{
                       fontFamily: FONT_MONO,
-                      fontSize: 20,
+                      fontSize: 26,
                       fontWeight: 800,
                       color: palette.accent,
                     }}
@@ -3813,7 +3829,7 @@ const IsometricLayerStack: React.FC<
                   <span
                     style={{
                       fontFamily: FONT_SANS,
-                      fontSize: 28,
+                      fontSize: 33,
                       fontWeight: isTopLatest ? 900 : 700,
                       color: isDark ? '#FFFFFF' : palette.inkLight,
                       whiteSpace: 'nowrap',
@@ -3904,7 +3920,7 @@ const WinningBarRace: React.FC<CommonProps & { payload: WinningBarRacePayload }>
                     backgroundColor: '#141013',
                     color: '#FFFFFF',
                     fontFamily: FONT_MONO,
-                    fontSize: 18,
+                    fontSize: 26,
                     fontWeight: 900,
                     whiteSpace: 'nowrap',
                     opacity: winP,
@@ -3943,7 +3959,7 @@ const WinningBarRace: React.FC<CommonProps & { payload: WinningBarRacePayload }>
                 flex: 1,
                 textAlign: 'center',
                 fontFamily: FONT_SANS,
-                fontSize: 22,
+                fontSize: 28,
                 fontWeight: isW ? 900 : 700,
                 color: isW ? palette.accent : isDark ? palette.inkDarkMuted : palette.inkLightMuted,
               }}
@@ -3989,7 +4005,7 @@ const AdvisoryRoundtable: React.FC<
         <div
           style={{
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 26,
             letterSpacing: '0.18em',
             color: palette.accent,
             fontWeight: 700,
@@ -4028,7 +4044,7 @@ const AdvisoryRoundtable: React.FC<
               backgroundColor: palette.inkLight,
               color: '#FFFFFF',
               fontFamily: FONT_SANS,
-              fontSize: 30,
+              fontSize: 35,
               fontWeight: 900,
               textAlign: 'center',
             }}
@@ -4078,7 +4094,7 @@ const AdvisoryRoundtable: React.FC<
                 <span
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 26,
+                    fontSize: 31,
                     fontWeight: 900,
                     color: isDark ? '#FFFFFF' : palette.inkLight,
                   }}
@@ -4088,7 +4104,7 @@ const AdvisoryRoundtable: React.FC<
                 <span
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 13,
+                    fontSize: 24,
                     color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
                   }}
                 >
@@ -4102,7 +4118,7 @@ const AdvisoryRoundtable: React.FC<
                   backgroundColor: palette.accent,
                   color: '#FFFFFF',
                   fontFamily: FONT_SANS,
-                  fontSize: 20,
+                  fontSize: 26,
                   fontWeight: 800,
                   whiteSpace: 'nowrap',
                 }}
@@ -4135,7 +4151,7 @@ const AdvisoryRoundtable: React.FC<
               <span
                 style={{
                   fontFamily: FONT_SANS,
-                  fontSize: 24,
+                  fontSize: 29,
                   fontWeight: 800,
                   color: isDark ? '#FFFFFF' : palette.inkLight,
                 }}
@@ -4168,7 +4184,7 @@ const PuzzleWhatWhy: React.FC<CommonProps & { payload: PuzzleWhatWhyPayload }> =
           style={{
             alignSelf: 'flex-start',
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 26,
             letterSpacing: '0.18em',
             color: palette.accentBright,
             fontWeight: 700,
@@ -4192,7 +4208,7 @@ const PuzzleWhatWhy: React.FC<CommonProps & { payload: PuzzleWhatWhyPayload }> =
           style={{
             flex: 1,
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 26,
             fontWeight: 800,
             color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
           }}
@@ -4203,7 +4219,7 @@ const PuzzleWhatWhy: React.FC<CommonProps & { payload: PuzzleWhatWhyPayload }> =
           style={{
             flex: 1.15,
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 26,
             fontWeight: 800,
             color: palette.accentBright,
           }}
@@ -4248,7 +4264,7 @@ const PuzzleWhatWhy: React.FC<CommonProps & { payload: PuzzleWhatWhyPayload }> =
                 <span
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 28,
+                    fontSize: 33,
                     fontWeight: 900,
                     color: isDark ? '#FFFFFF' : palette.inkLight,
                   }}
@@ -4266,7 +4282,7 @@ const PuzzleWhatWhy: React.FC<CommonProps & { payload: PuzzleWhatWhyPayload }> =
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontFamily: FONT_SANS,
-                    fontSize: 18,
+                    fontSize: 26,
                     fontWeight: 900,
                   }}
                 >
@@ -4296,7 +4312,7 @@ const PuzzleWhatWhy: React.FC<CommonProps & { payload: PuzzleWhatWhyPayload }> =
                   backgroundColor: isDark ? 'rgba(216,37,155,0.14)' : palette.accentSoft,
                   border: `2px solid ${palette.accentSoft}`,
                   fontFamily: FONT_SANS,
-                  fontSize: 25,
+                  fontSize: 30,
                   fontWeight: 800,
                   color: isDark ? '#FFFFFF' : palette.inkLight,
                 }}

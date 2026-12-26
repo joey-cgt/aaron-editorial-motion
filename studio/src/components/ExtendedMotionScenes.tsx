@@ -112,7 +112,7 @@ const ExtHeading: React.FC<{
         <div
           style={{
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 24,
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
             color: accentFg,
@@ -125,7 +125,7 @@ const ExtHeading: React.FC<{
       {prefix || italic ? (
         <div
           style={{
-            fontSize: compact ? 46 : 56,
+            fontSize: compact ? 50 : 60,
             lineHeight: 1.15,
             display: 'flex',
             alignItems: 'baseline',
@@ -205,12 +205,12 @@ export const AnnotatedPromptCardScene: React.FC<
             ) : null}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {payload.eyebrow ? (
-                <span style={{ fontFamily: FONT_MONO, fontSize: 18, fontWeight: 700, color: accentFg, letterSpacing: '0.16em' }}>
+                <span style={{ fontFamily: FONT_MONO, fontSize: 24, fontWeight: 700, color: accentFg, letterSpacing: '0.16em' }}>
                   {payload.eyebrow}
                 </span>
               ) : null}
               {payload.title ? (
-                <span style={{ fontFamily: FONT_SANS, fontSize: 34, fontWeight: 800, color: isDark ? palette.inkDark : palette.inkLight }}>
+                <span style={{ fontFamily: FONT_SANS, fontSize: 42, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
                   {payload.title}
                 </span>
               ) : null}
@@ -235,7 +235,7 @@ export const AnnotatedPromptCardScene: React.FC<
           {isTerminal ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 10, borderBottom: `1.5px solid ${palette.cardDarkBorder}` }}>
               <Terminal size={22} color={palette.accentBright} />
-              <span style={{ fontFamily: FONT_MONO, fontSize: 20, fontWeight: 700, color: palette.inkDarkMuted }}>
+              <span style={{ fontFamily: FONT_MONO, fontSize: 24, fontWeight: 700, color: palette.inkDarkMuted }}>
                 COMMAND / PROMPT
               </span>
             </div>
@@ -264,9 +264,9 @@ export const AnnotatedPromptCardScene: React.FC<
                   <div
                     style={{
                       fontFamily: isTerminal ? FONT_MONO : FONT_SANS,
-                      fontSize: isTerminal ? 28 : 34,
+                      fontSize: isTerminal ? 32 : 40,
                       fontWeight: 800,
-                      lineHeight: 1.45,
+                      lineHeight: 1.42,
                       color: isDark ? palette.inkDark : palette.inkLight,
                       wordBreak: 'break-word',
                     }}
@@ -298,12 +298,12 @@ export const AnnotatedPromptCardScene: React.FC<
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: 8,
-                        padding: '6px 18px',
+                        padding: '8px 22px',
                         borderRadius: 999,
                         backgroundColor: palette.accent,
                         color: '#FFFFFF',
                         fontFamily: FONT_SANS,
-                        fontSize: 22,
+                        fontSize: 28,
                         fontWeight: 800,
                         boxShadow: `0 8px 20px ${palette.accentSoft}`,
                       }}
@@ -321,14 +321,16 @@ export const AnnotatedPromptCardScene: React.FC<
             style={{
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'space-between',
+              justifyContent: payload.footerHint ? 'space-between' : 'flex-end',
               paddingTop: 12,
               borderTop: `1.5px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
             }}
           >
-            <span style={{ fontFamily: FONT_MONO, fontSize: 19, fontWeight: 700, color: isDark ? palette.inkDarkMuted : palette.inkLightMuted }}>
-              {payload.footerHint ?? 'AI PROMPT'}
-            </span>
+            {payload.footerHint ? (
+              <span style={{ fontFamily: FONT_MONO, fontSize: 24, fontWeight: 700, color: isDark ? palette.inkDarkMuted : palette.inkLightMuted }}>
+                {payload.footerHint}
+              </span>
+            ) : null}
             <div
               style={{
                 width: 54,
@@ -407,11 +409,11 @@ export const FunnelTubeConvergenceScene: React.FC<
                 transform: `translateY(${interpolate(sp, [0, 1], [-18, 0])}px)`,
               }}
             >
-              <span style={{ fontFamily: FONT_SANS, fontSize: 27, fontWeight: 800, color: isDark ? palette.inkDark : palette.inkLight }}>
+              <span style={{ fontFamily: FONT_SANS, fontSize: 34, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
                 {src.label}
               </span>
               {src.badge ? (
-                <span style={{ padding: '4px 12px', borderRadius: 999, backgroundColor: palette.accentSoft, color: isDark ? palette.accentBright : palette.accent, fontFamily: FONT_SANS, fontSize: 18, fontWeight: 700 }}>
+                <span style={{ padding: '4px 14px', borderRadius: 999, backgroundColor: palette.accentSoft, color: isDark ? palette.accentBright : palette.accent, fontFamily: FONT_SANS, fontSize: 24, fontWeight: 800 }}>
                   {src.badge}
                 </span>
               ) : null}
@@ -458,7 +460,7 @@ export const FunnelTubeConvergenceScene: React.FC<
           <div style={{ width: 52, height: 52, borderRadius: 999, backgroundColor: palette.accent, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Database size={26} />
           </div>
-          <span style={{ fontFamily: FONT_SANS, fontSize: 34, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
+          <span style={{ fontFamily: FONT_SANS, fontSize: 38, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
             {payload.targetTitle}
           </span>
         </div>
@@ -466,12 +468,12 @@ export const FunnelTubeConvergenceScene: React.FC<
         {resultActive && payload.resultPill ? (
           <div
             style={{
-              padding: '18px 28px',
+              padding: '18px 30px',
               borderRadius: 999,
               backgroundColor: palette.accent,
               color: '#FFFFFF',
               fontFamily: FONT_SANS,
-              fontSize: 30,
+              fontSize: 34,
               fontWeight: 900,
               boxShadow: `0 14px 32px ${palette.accentSoft}`,
               transform: `scale(${interpolate(resP, [0, 1], [0.75, 1])})`,
@@ -495,8 +497,8 @@ export const LiveSortingLeaderboardScene: React.FC<
   const sortF = sorted ? Math.max(0, Math.round((globalSec - payload.sortAtSec) * fps)) : 0;
   const sortP = sorted ? spring({ frame: sortF, fps, config: { damping: 18, stiffness: 180 } }) : 0;
   const maxScore = Math.max(1, ...payload.items.map((i) => i.score));
-  const rowH = 92;
-  const rowGap = 16;
+  const rowH = 104;
+  const rowGap = 18;
   const totalH = payload.items.length * (rowH + rowGap) - rowGap;
 
   return (
@@ -554,16 +556,16 @@ export const LiveSortingLeaderboardScene: React.FC<
               <div style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', gap: 16 }}>
                 <span
                   style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 12,
+                    width: 46,
+                    height: 46,
+                    borderRadius: 14,
                     backgroundColor: isTop ? '#FFFFFF' : palette.accent,
                     color: isTop ? palette.accent : '#FFFFFF',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontFamily: FONT_MONO,
-                    fontSize: 22,
+                    fontSize: 26,
                     fontWeight: 900,
                   }}
                 >
@@ -572,8 +574,8 @@ export const LiveSortingLeaderboardScene: React.FC<
                 <span
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 30,
-                    fontWeight: 800,
+                    fontSize: 36,
+                    fontWeight: 900,
                     color: isTop ? '#FFFFFF' : isDark ? palette.inkDark : palette.inkLight,
                   }}
                 >
@@ -585,7 +587,7 @@ export const LiveSortingLeaderboardScene: React.FC<
                   position: 'relative',
                   zIndex: 2,
                   fontFamily: FONT_MONO,
-                  fontSize: 28,
+                  fontSize: 32,
                   fontWeight: 900,
                   color: isTop ? '#FFFFFF' : isDark ? palette.accentBright : palette.accent,
                   ...(isTop
@@ -610,12 +612,12 @@ export const LiveSortingLeaderboardScene: React.FC<
             <div
               key={i}
               style={{
-                padding: '10px 24px',
+                padding: '12px 26px',
                 borderRadius: 999,
                 backgroundColor: palette.accent,
                 color: '#FFFFFF',
                 fontFamily: FONT_SANS,
-                fontSize: 24,
+                fontSize: 28,
                 fontWeight: 800,
                 boxShadow: `0 10px 24px ${palette.accentSoft}`,
               }}
@@ -728,13 +730,13 @@ export const AuditSwitchMatrixScene: React.FC<
                 </div>
               </div>
 
-              <span style={{ fontFamily: FONT_SANS, fontSize: 28, fontWeight: 800, color: isDark ? palette.inkDark : palette.inkLight }}>
+              <span style={{ fontFamily: FONT_SANS, fontSize: 36, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
                 {cell.label}
               </span>
 
               <div
                 style={{
-                  padding: '6px 18px',
+                  padding: '8px 22px',
                   borderRadius: 999,
                   backgroundColor: active
                     ? isAlert
@@ -753,7 +755,7 @@ export const AuditSwitchMatrixScene: React.FC<
                       ? palette.inkDarkMuted
                       : palette.inkLightMuted,
                   fontFamily: FONT_SANS,
-                  fontSize: 21,
+                  fontSize: 26,
                   fontWeight: 800,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -813,12 +815,12 @@ export const MetricSparklineHeroScene: React.FC<
         >
           <Star size={24} color={accentFg} fill={accentFg} />
           {payload.sourceBadge ? (
-            <span style={{ fontFamily: FONT_SANS, fontSize: 26, fontWeight: 800, color: isDark ? palette.inkDark : palette.inkLight }}>
+            <span style={{ fontFamily: FONT_SANS, fontSize: 32, fontWeight: 800, color: isDark ? palette.inkDark : palette.inkLight }}>
               {payload.sourceBadge}
             </span>
           ) : null}
           {payload.sourceValue ? (
-            <span style={{ fontFamily: FONT_MONO, fontSize: 28, fontWeight: 900, color: accentFg }}>
+            <span style={{ fontFamily: FONT_MONO, fontSize: 34, fontWeight: 900, color: accentFg }}>
               {payload.sourceValue}
             </span>
           ) : null}
@@ -852,7 +854,7 @@ export const MetricSparklineHeroScene: React.FC<
       </svg>
 
       {payload.caption ? (
-        <div style={{ marginTop: 22, fontFamily: FONT_SANS, fontSize: 30, fontWeight: 800, color: isDark ? palette.inkDarkMuted : palette.inkLightMuted }}>
+        <div style={{ marginTop: 24, fontFamily: FONT_SANS, fontSize: 36, fontWeight: 800, color: isDark ? palette.inkDarkMuted : palette.inkLightMuted }}>
           {payload.caption}
         </div>
       ) : null}
@@ -879,12 +881,12 @@ export const FannedCardDeckScene: React.FC<
         <div
           style={{
             marginBottom: 46,
-            padding: '10px 26px',
+            padding: '12px 30px',
             borderRadius: 999,
             backgroundColor: palette.accent,
             color: '#FFFFFF',
             fontFamily: FONT_SANS,
-            fontSize: 26,
+            fontSize: 32,
             fontWeight: 900,
             boxShadow: `0 10px 24px ${palette.accentSoft}`,
           }}
@@ -893,16 +895,16 @@ export const FannedCardDeckScene: React.FC<
         </div>
       ) : null}
 
-      <div style={{ position: 'relative', width: '100%', height: 420, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ position: 'relative', width: '100%', height: 440, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {cards.map((c, idx) => {
           const offset = idx - mid;
           const angle = offset * 11 * fanP;
-          const tx = offset * 82 * fanP;
+          const tx = offset * 84 * fanP;
           const ty = Math.abs(offset) * 20 * fanP;
           const isHero = idx === payload.pickedIndex;
           const fadeOthers = picked && !isHero ? interpolate(pickP, [0, 1], [1, 0.42]) : 1;
           const heroLift = picked && isHero ? interpolate(pickP, [0, 1], [0, -14]) : 0;
-          const heroScale = picked && isHero ? interpolate(pickP, [0, 1], [1, 1.22]) : 1;
+          const heroScale = picked && isHero ? interpolate(pickP, [0, 1], [1, 1.2]) : 1;
           const finalAngle = picked && isHero ? interpolate(pickP, [0, 1], [angle, 0]) : angle;
           const finalTx = picked && isHero ? interpolate(pickP, [0, 1], [tx, 0]) : tx;
 
@@ -911,11 +913,11 @@ export const FannedCardDeckScene: React.FC<
               key={idx}
               style={{
                 position: 'absolute',
-                width: 240,
-                height: 310,
+                width: 296,
+                height: 348,
                 boxSizing: 'border-box',
-                padding: '24px 20px',
-                borderRadius: 26,
+                padding: '28px 24px',
+                borderRadius: 28,
                 backgroundColor: isDark ? palette.cardDarkBg : palette.cardLightBg,
                 border: isHero ? `3.5px solid ${palette.accent}` : `2px solid ${isDark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.16)'}`,
                 boxShadow: isHero ? `0 24px 50px ${palette.accentSoft}` : '0 14px 32px rgba(0,0,0,0.14)',
@@ -927,18 +929,18 @@ export const FannedCardDeckScene: React.FC<
                 transform: `translate(${finalTx}px, ${ty + heroLift}px) rotate(${finalAngle}deg) scale(${heroScale})`,
               }}
             >
-              <span style={{ fontFamily: FONT_MONO, fontSize: 24, fontWeight: 900, color: isDark ? palette.accentBright : palette.accent }}>
+              <span style={{ fontFamily: FONT_MONO, fontSize: 32, fontWeight: 900, color: isDark ? palette.accentBright : palette.accent }}>
                 {c.num}
               </span>
-              <div style={{ fontFamily: FONT_SANS, fontSize: 28, fontWeight: 900, lineHeight: 1.25, color: isDark ? palette.inkDark : palette.inkLight }}>
+              <div style={{ fontFamily: FONT_SANS, fontSize: c.title.length >= 6 ? 34 : 38, fontWeight: 900, lineHeight: 1.24, color: isDark ? palette.inkDark : palette.inkLight }}>
                 {c.title}
               </div>
               {c.detail ? (
-                <div style={{ fontFamily: FONT_SANS, fontSize: 19, color: isDark ? palette.inkDarkMuted : palette.inkLightMuted, lineHeight: 1.3 }}>
+                <div style={{ fontFamily: FONT_SANS, fontSize: 26, fontWeight: 700, color: isDark ? palette.inkDarkMuted : palette.inkLightMuted, lineHeight: 1.3 }}>
                   {c.detail}
                 </div>
               ) : (
-                <div style={{ height: 6, width: 48, borderRadius: 999, backgroundColor: palette.accentSoft }} />
+                <div style={{ height: 6, width: 54, borderRadius: 999, backgroundColor: palette.accentSoft }} />
               )}
             </div>
           );
@@ -948,14 +950,14 @@ export const FannedCardDeckScene: React.FC<
       {picked && pickedCard ? (
         <div
           style={{
-            marginTop: 20,
-            padding: '12px 28px',
+            marginTop: 24,
+            padding: '14px 32px',
             borderRadius: 999,
             backgroundColor: isDark ? palette.darkPillBg : palette.inkLight,
             color: isDark ? palette.darkPillText : '#FFFFFF',
             fontFamily: FONT_SANS,
-            fontSize: 26,
-            fontWeight: 800,
+            fontSize: 32,
+            fontWeight: 900,
             opacity: pickP,
           }}
         >
@@ -978,21 +980,21 @@ export const RadarScanTargetsScene: React.FC<
     <ExtStageBox portraitMode={portraitMode}>
       <div
         style={{
-          marginBottom: 24,
-          padding: '10px 28px',
+          marginBottom: 28,
+          padding: '12px 32px',
           borderRadius: 999,
           backgroundColor: palette.accent,
           color: '#FFFFFF',
           fontFamily: FONT_SANS,
-          fontSize: 26,
+          fontSize: 34,
           fontWeight: 900,
           display: 'inline-flex',
           alignItems: 'center',
-          gap: 10,
+          gap: 12,
           boxShadow: `0 10px 26px ${palette.accentSoft}`,
         }}
       >
-        <Radar size={24} />
+        <Radar size={30} />
         <span>{payload.topPill}</span>
       </div>
 
@@ -1047,14 +1049,14 @@ export const RadarScanTargetsScene: React.FC<
                 top: y,
                 transform: `translate(-50%, -50%) scale(${interpolate(sp, [0, 1], [0.4, 1])})`,
                 opacity: sp,
-                padding: '10px 18px',
-                borderRadius: 16,
+                padding: '12px 22px',
+                borderRadius: 18,
                 backgroundColor: isDark ? palette.cardDarkBg : '#FFFFFF',
-                border: `2.5px solid ${palette.accent}`,
+                border: `2.5px solid ${isDark ? palette.accentBright : palette.accent}`,
                 boxShadow: `0 10px 24px ${palette.accentSoft}`,
                 fontFamily: FONT_SANS,
-                fontSize: 22,
-                fontWeight: 800,
+                fontSize: 30,
+                fontWeight: 900,
                 color: isDark ? palette.inkDark : palette.inkLight,
                 whiteSpace: 'nowrap',
               }}
@@ -1090,7 +1092,7 @@ export const StackedJarMeterScene: React.FC<
             backgroundColor: isDark ? palette.cardDarkBg : palette.cardLightBg,
             border: `2px solid ${palette.accent}`,
             fontFamily: FONT_SANS,
-            fontSize: 36,
+            fontSize: 42,
             fontWeight: 900,
             color: accentFg,
           }}
@@ -1102,13 +1104,13 @@ export const StackedJarMeterScene: React.FC<
       <div style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 42 }}>
         {/* Frosted glass energy jar */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ width: 140, height: 22, borderRadius: '10px 10px 0 0', backgroundColor: palette.accent, opacity: 0.85 }} />
+          <div style={{ width: 160, height: 24, borderRadius: '10px 10px 0 0', backgroundColor: palette.accent, opacity: 0.85 }} />
           <div
             style={{
-              width: 260,
-              height: 410,
+              width: 300,
+              height: 440,
               padding: 16,
-              borderRadius: 34,
+              borderRadius: 36,
               backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.72)',
               border: `3.5px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
               boxShadow: `0 22px 48px rgba(0,0,0,0.22), inset 0 0 24px ${palette.accentSoft}`,
@@ -1123,7 +1125,7 @@ export const StackedJarMeterScene: React.FC<
               if (!vis) return null;
               const lf = Math.max(0, Math.round((globalSec - (layer.revealAtSec ?? 0)) * fps));
               const sp = spring({ frame: lf, fps, config: { damping: 16, stiffness: 240 } });
-              const blockH = Math.max(46, Math.floor((360 - maxLayers * 10) / maxLayers));
+              const blockH = Math.max(54, Math.floor((390 - maxLayers * 10) / maxLayers));
               return (
                 <div
                   key={idx}
@@ -1136,7 +1138,7 @@ export const StackedJarMeterScene: React.FC<
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontFamily: FONT_SANS,
-                    fontSize: 22,
+                    fontSize: 30,
                     fontWeight: 900,
                     color: '#FFFFFF',
                     transform: `translateY(${interpolate(sp, [0, 1], [-180, 0])}px)`,
@@ -1152,17 +1154,17 @@ export const StackedJarMeterScene: React.FC<
         {/* Right cumulative metric readout */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14 }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: accentFg }}>
-            <Layers size={26} />
-            <span style={{ fontFamily: FONT_MONO, fontSize: 22, fontWeight: 800 }}>TOTAL</span>
+            <Layers size={28} />
+            <span style={{ fontFamily: FONT_MONO, fontSize: 26, fontWeight: 800 }}>TOTAL</span>
           </div>
-          <div style={{ fontFamily: FONT_SANS, fontSize: 112, fontWeight: 900, lineHeight: 0.95, color: isDark ? palette.inkDark : palette.inkLight }}>
+          <div style={{ fontFamily: FONT_SANS, fontSize: 120, fontWeight: 900, lineHeight: 0.95, color: isDark ? palette.inkDark : palette.inkLight }}>
             {sum.toLocaleString('en-US')}
           </div>
-          <div style={{ fontFamily: FONT_SANS, fontSize: 32, fontWeight: 800, color: isDark ? palette.inkDarkMuted : palette.inkLightMuted }}>
+          <div style={{ fontFamily: FONT_SANS, fontSize: 36, fontWeight: 800, color: isDark ? palette.inkDarkMuted : palette.inkLightMuted }}>
             {payload.unitLabel}
           </div>
           {payload.summaryPill ? (
-            <div style={{ marginTop: 8, padding: '10px 24px', borderRadius: 999, backgroundColor: palette.accent, color: '#FFFFFF', fontFamily: FONT_SANS, fontSize: 24, fontWeight: 800 }}>
+            <div style={{ marginTop: 8, padding: '12px 26px', borderRadius: 999, backgroundColor: palette.accent, color: '#FFFFFF', fontFamily: FONT_SANS, fontSize: 28, fontWeight: 800 }}>
               {payload.summaryPill}
             </div>
           ) : null}
@@ -1200,7 +1202,7 @@ export const LedScoreboardBannerScene: React.FC<
         }}
       >
         {payload.eyebrow ? (
-          <span style={{ fontFamily: FONT_MONO, fontSize: 22, fontWeight: 800, letterSpacing: '0.2em', color: isDark ? palette.accentBright : palette.accent }}>
+          <span style={{ fontFamily: FONT_MONO, fontSize: 26, fontWeight: 800, letterSpacing: '0.2em', color: isDark ? palette.accentBright : palette.accent }}>
             {payload.eyebrow}
           </span>
         ) : null}
@@ -1235,7 +1237,7 @@ export const LedScoreboardBannerScene: React.FC<
           />
 
           {payload.mode === 'scoreboard' && payload.leftLabel ? (
-            <div style={{ position: 'relative', zIndex: 2, padding: '14px 22px', borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.08)', fontFamily: FONT_SANS, fontSize: 28, fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
+            <div style={{ position: 'relative', zIndex: 2, padding: '14px 24px', borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.08)', fontFamily: FONT_SANS, fontSize: 34, fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
               {payload.leftLabel}
             </div>
           ) : null}
@@ -1265,14 +1267,14 @@ export const LedScoreboardBannerScene: React.FC<
           </div>
 
           {payload.mode === 'scoreboard' && payload.rightLabel ? (
-            <div style={{ position: 'relative', zIndex: 2, padding: '14px 22px', borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.08)', fontFamily: FONT_SANS, fontSize: 28, fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
+            <div style={{ position: 'relative', zIndex: 2, padding: '14px 24px', borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.08)', fontFamily: FONT_SANS, fontSize: 34, fontWeight: 900, color: '#FFFFFF', whiteSpace: 'nowrap' }}>
               {payload.rightLabel}
             </div>
           ) : null}
         </div>
 
         {payload.subBadge ? (
-          <div style={{ padding: '12px 28px', borderRadius: 999, backgroundColor: palette.accent, color: '#FFFFFF', fontFamily: FONT_SANS, fontSize: 26, fontWeight: 800 }}>
+          <div style={{ padding: '14px 32px', borderRadius: 999, backgroundColor: palette.accent, color: '#FFFFFF', fontFamily: FONT_SANS, fontSize: 32, fontWeight: 800 }}>
             {payload.subBadge}
           </div>
         ) : null}
@@ -1301,12 +1303,12 @@ export const KeywordCommentDrawerScene: React.FC<
         {/* Top trigger keyword pill */}
         <div
           style={{
-            padding: '10px 26px',
+            padding: '12px 30px',
             borderRadius: 999,
             backgroundColor: palette.accent,
             color: '#FFFFFF',
             fontFamily: FONT_SANS,
-            fontSize: 24,
+            fontSize: 30,
             fontWeight: 900,
             boxShadow: `0 10px 24px ${palette.accentSoft}`,
           }}
@@ -1319,7 +1321,7 @@ export const KeywordCommentDrawerScene: React.FC<
           style={{
             width: '100%',
             boxSizing: 'border-box',
-            padding: '16px 18px 16px 28px',
+            padding: '18px 20px 18px 32px',
             borderRadius: 999,
             backgroundColor: isDark ? palette.cardDarkBg : '#FFFFFF',
             border: `2.5px solid ${expanded ? palette.accent : isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
@@ -1329,14 +1331,14 @@ export const KeywordCommentDrawerScene: React.FC<
             justifyContent: 'space-between',
           }}
         >
-          <span style={{ fontFamily: FONT_SANS, fontSize: 32, fontWeight: 800, color: isDark ? palette.inkDark : palette.inkLight }}>
+          <span style={{ fontFamily: FONT_SANS, fontSize: 38, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
             {typed || '添加评论...'}
             {!expanded && cursorOn ? <span style={{ color: palette.accent }}>|</span> : null}
           </span>
           <div
             style={{
-              width: 54,
-              height: 54,
+              width: 58,
+              height: 58,
               borderRadius: 999,
               backgroundColor: expanded ? palette.accent : isDark ? 'rgba(255,255,255,0.14)' : palette.inkLight,
               color: '#FFFFFF',
@@ -1345,7 +1347,7 @@ export const KeywordCommentDrawerScene: React.FC<
               justifyContent: 'center',
             }}
           >
-            <ArrowUp size={28} strokeWidth={3} />
+            <ArrowUp size={30} strokeWidth={3} />
           </div>
         </div>
 
@@ -1355,30 +1357,30 @@ export const KeywordCommentDrawerScene: React.FC<
             style={{
               width: '100%',
               boxSizing: 'border-box',
-              padding: '26px 30px',
+              padding: '28px 34px',
               borderRadius: 30,
               backgroundColor: isDark ? palette.cardDarkBg : '#FFFFFF',
               border: `2.5px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
               boxShadow: '0 20px 48px rgba(0,0,0,0.12)',
               display: 'flex',
               flexDirection: 'column',
-              gap: 14,
+              gap: 18,
               opacity: expP,
               transform: `translateY(${interpolate(expP, [0, 1], [-20, 0])}px) scale(${interpolate(expP, [0, 1], [0.95, 1])})`,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, paddingBottom: 10, borderBottom: `1.5px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}` }}>
-              <Sparkles size={24} color={isDark ? palette.accentBright : palette.accent} />
-              <span style={{ fontFamily: FONT_SANS, fontSize: 30, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: 12, borderBottom: `1.5px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}` }}>
+              <Sparkles size={28} color={isDark ? palette.accentBright : palette.accent} />
+              <span style={{ fontFamily: FONT_SANS, fontSize: 36, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
                 {payload.cardTitle}
               </span>
             </div>
             {payload.resources.map((r, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                <span style={{ fontFamily: FONT_MONO, fontSize: 24, fontWeight: 900, color: isDark ? palette.accentBright : palette.accent }}>
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+                <span style={{ fontFamily: FONT_MONO, fontSize: 28, fontWeight: 900, color: isDark ? palette.accentBright : palette.accent }}>
                   {r.num}
                 </span>
-                <span style={{ fontFamily: FONT_SANS, fontSize: 28, fontWeight: 800, color: isDark ? palette.inkDark : palette.inkLight }}>
+                <span style={{ fontFamily: FONT_SANS, fontSize: 34, fontWeight: 800, color: isDark ? palette.inkDark : palette.inkLight }}>
                   {r.label}
                 </span>
               </div>
@@ -1420,7 +1422,7 @@ export const DocumentStripExtractScene: React.FC<
           <div style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: palette.accentSoft, color: accentFg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <FileText size={26} />
           </div>
-          <span style={{ fontFamily: FONT_SANS, fontSize: 36, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
+          <span style={{ fontFamily: FONT_SANS, fontSize: 42, fontWeight: 900, color: isDark ? palette.inkDark : palette.inkLight }}>
             {payload.cardTitle}
           </span>
         </div>
@@ -1436,16 +1438,16 @@ export const DocumentStripExtractScene: React.FC<
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 20,
+                gap: 22,
                 opacity: sp,
                 transform: `translateX(${interpolate(sp, [0, 1], [-24, 0])}px)`,
               }}
             >
               <span
                 style={{
-                  minWidth: 96,
+                  minWidth: 132,
                   fontFamily: FONT_SANS,
-                  fontSize: 26,
+                  fontSize: 32,
                   fontWeight: 900,
                   color: accentFg,
                   textAlign: 'right',
@@ -1453,18 +1455,18 @@ export const DocumentStripExtractScene: React.FC<
               >
                 {row.field}
               </span>
-              <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ flex: 1, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                 {row.values.map((val, vi) => (
                   <span
                     key={vi}
                     style={{
-                      padding: '10px 20px',
-                      borderRadius: 16,
+                      padding: '12px 22px',
+                      borderRadius: 18,
                       backgroundColor: row.highlight ? palette.accent : isDark ? palette.darkBg : palette.lightBg,
                       border: row.highlight ? 'none' : `2px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
                       color: row.highlight ? '#FFFFFF' : isDark ? palette.inkDark : palette.inkLight,
                       fontFamily: FONT_SANS,
-                      fontSize: row.highlight ? 32 : 27,
+                      fontSize: row.highlight ? 36 : 32,
                       fontWeight: 800,
                     }}
                   >

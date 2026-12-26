@@ -102,7 +102,7 @@ export const LiveDepthScene: React.FC<Props> = ({
               padding: is34 ? '18px 34px' : '24px 42px',
               borderRadius: 30,
               backgroundColor: 'rgba(29, 29, 31, 0.84)',
-              border: `2.5px solid ${palette.accent}`,
+              border: `2.5px solid ${palette.accentBright}`,
               boxShadow: `0 20px 50px rgba(0, 0, 0, 0.42), 0 0 28px ${palette.accentSoft}`,
             }}
           >
@@ -295,7 +295,7 @@ export const LiveDepthScene: React.FC<Props> = ({
             right: 96,
             textAlign: 'center',
             fontFamily: FONT_MONO,
-            fontSize: 22,
+            fontSize: 24,
             letterSpacing: '0.2em',
             color: 'rgba(255,255,255,0.45)',
           }}

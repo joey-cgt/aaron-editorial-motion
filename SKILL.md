@@ -84,8 +84,8 @@ description: >-
 1. **实操录屏 / B-roll 接入规范**：若用户提供操作录屏或图片素材（如 `M1–M6`），先全部静音转码为 30fps CFR H.264（`-g 30 -pix_fmt yuv420p`）放入 `studio/public/media/<proj>-assets/`，再通过 `media_showcase`（浏览器/手机样机框）与 `media_collage`（三卡拼贴）装裱进 Aaron 三极性画布。
    - **硬约束**：所有场景内嵌套的 B-roll `<OffthreadVideo>` 必须包在 `<Sequence from={sceneStartFrame} durationInFrames={sceneDurationFrames} layout="none">` 内（已在 `EditorialMediaScenes.tsx` 固化），确保从场景局部 `0s + startFromSec` 起播，绝不卡在视频末帧。
    - **替换素材同步提醒**：若用户中途更新了某段 B-roll 原文件，务必重新转码并重新 `npx remotion bundle`（或同步覆盖 `build/public/media/`）后再渲染。
-2. **手机端大字极简减法原则（Mobile-First Declutter）**：
-   - **默认去掉看不清的冗余小字**：删除英文小眉标（`eyebrow`）、卡片补充小副文案（`sub`/`leftSub`/`rightSub`）、冗余小角标与浏览器假 URL，只留大标题、核心短词与高反差数字，让画面留白充足、一眼秒读。
+2. **手机端大字极简减法与字号硬底线（Mobile-First Declutter）**：
+   - **默认去掉看不清的冗余小字**：删除英文小眉标（`eyebrow`）、卡片补充小副文案（`sub`/`leftSub`/`rightSub`）、冗余小角标与浏览器假 URL，只留大标题、核心短词与高反差数字；**全库 38 原语强制执行大字下限（正文 `≥ 34–40px`、标签 `≥ 24–30px`、零 `< 24px` 蚊子字），极简卡片自动居中收紧宽度不留空条**。
    - **人物露出高度**：无论圆角矩形蒙版还是 3D 破框，人物构图必须**至少完整露出双肩与胸部（含持麦/手势区）**，避免只露半张脸显得局促。
    - **禁止斜体衬线渲染数学符号**：严禁把 `≠` 等数学符号交给斜体衬线字体渲染（易斜向错位变形）；`InequalitySplit` 中心已固化自绘几何矢量 `<NotEqualIcon />`，开场 `DualSphereFlow` 改用清晰矢量 `<ArrowRight />`，大标题优先写 `VS` 而非生硬字符 `≠`。
    - **零空档入场节奏**：多卡片列表首卡 `revealAtSec` 应紧贴场景起点（`+0.2s~0.3s`），手机样机右侧首张状态卡应与样机同步入场，杜绝屏幕半边长时间空白等待。

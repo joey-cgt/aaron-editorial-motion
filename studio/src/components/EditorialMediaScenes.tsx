@@ -79,7 +79,7 @@ const MediaHeading: React.FC<{
         <div
           style={{
             fontFamily: FONT_MONO,
-            fontSize: 20,
+            fontSize: 24,
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
             color: isDark ? palette.accentBright : palette.accent,
@@ -92,7 +92,7 @@ const MediaHeading: React.FC<{
       {prefix || italic ? (
         <div
           style={{
-            fontSize: compact ? 46 : 54,
+            fontSize: compact ? 50 : 60,
             lineHeight: 1.14,
             color: isDark ? palette.inkDark : palette.inkLight,
             letterSpacing: '-0.015em',
@@ -299,7 +299,7 @@ export const MediaShowcaseScene: React.FC<
                 <div
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 18,
+                    fontSize: 24,
                     fontWeight: 700,
                     color: isDark ? palette.inkDarkMuted : palette.inkLightMuted,
                     maxWidth: 460,
@@ -349,7 +349,7 @@ export const MediaShowcaseScene: React.FC<
                 backgroundColor: palette.accent,
                 color: '#FFFFFF',
                 fontFamily: FONT_SANS,
-                fontSize: 21,
+                fontSize: 26,
                 fontWeight: 800,
                 boxShadow: `0 8px 20px ${palette.accentSoft}`,
                 zIndex: 5,
@@ -399,7 +399,7 @@ export const MediaShowcaseScene: React.FC<
                     <div
                       style={{
                         fontFamily: FONT_MONO,
-                        fontSize: 18,
+                        fontSize: 24,
                         fontWeight: 700,
                         letterSpacing: '0.1em',
                         color: st.accent
@@ -416,7 +416,7 @@ export const MediaShowcaseScene: React.FC<
                   <div
                     style={{
                       fontFamily: FONT_SANS,
-                      fontSize: 40,
+                      fontSize: 46,
                       fontWeight: 900,
                       color: st.accent ? '#FFFFFF' : isDark ? '#FFFFFF' : palette.inkLight,
                       lineHeight: 1.1,
@@ -446,7 +446,7 @@ export const MediaShowcaseScene: React.FC<
                     backgroundColor: palette.accent,
                     color: '#FFFFFF',
                     fontFamily: FONT_SANS,
-                    fontSize: 20,
+                    fontSize: 26,
                     fontWeight: 800,
                     textAlign: 'center',
                   }}
@@ -480,7 +480,7 @@ export const MediaShowcaseScene: React.FC<
             backgroundColor: isDark ? palette.darkPillBg : palette.inkLight,
             color: isDark ? palette.darkPillText : '#FFFFFF',
             fontFamily: FONT_SANS,
-            fontSize: 28,
+            fontSize: 32,
             fontWeight: 800,
             display: 'inline-flex',
             alignItems: 'center',
@@ -571,22 +571,22 @@ export const MediaCollageScene: React.FC<
             >
               <div
                 style={{
-                  padding: '10px 14px',
+                  padding: '14px 16px',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 8,
+                  gap: 10,
                   backgroundColor: isDark ? palette.darkBg : palette.lightBg,
                   borderBottom: `1px solid ${isDark ? palette.cardDarkBorder : palette.cardLightBorder}`,
                 }}
               >
                 <span
                   style={{
-                    padding: '2px 9px',
-                    borderRadius: 8,
+                    padding: '4px 10px',
+                    borderRadius: 10,
                     backgroundColor: palette.accent,
                     color: '#FFFFFF',
                     fontFamily: FONT_MONO,
-                    fontSize: 16,
+                    fontSize: 24,
                     fontWeight: 800,
                   }}
                 >
@@ -595,8 +595,8 @@ export const MediaCollageScene: React.FC<
                 <span
                   style={{
                     fontFamily: FONT_SANS,
-                    fontSize: 21,
-                    fontWeight: 800,
+                    fontSize: 28,
+                    fontWeight: 900,
                     color: isDark ? '#FFFFFF' : palette.inkLight,
                     whiteSpace: 'nowrap',
                   }}
@@ -640,7 +640,7 @@ export const MediaCollageScene: React.FC<
               backgroundColor: palette.accent,
               color: '#FFFFFF',
               fontFamily: FONT_SANS,
-              fontSize: 32,
+              fontSize: 36,
               fontWeight: 900,
               boxShadow: `0 14px 34px ${palette.accentSoft}`,
               letterSpacing: '0.02em',
