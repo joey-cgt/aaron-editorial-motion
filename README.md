@@ -5,8 +5,9 @@
 ## 核心特性
 
 - **原生双比例自适应**：同一套工程与组件原生支持 **`3:4`（`1080×1440`，小红书高点击信息流）** 与 **`9:16`（`1080×1920`，抖音/视频号/小红书全屏）**，非暴力裁切。
-- **7 套内置三极性色板 + 一键换肤**：
+- **8 套内置三极性色板 + 一键换肤**：
   - `apple-modern`（苹果浅灰白 `#F5F5F7` × 深空黑 `#1D1D1F` × 银灰 `#AAAAAA` × 系统蓝 `#007AFF`）
+  - `moss-lime-editorial`（日系青柠森系：暖米白 `#FFFEEF` × 荧光青柠 `#9FD700` × 灰松石绿 `#446158` × 深苔藓黑 `#272C1A`）
   - `aaron-rose-magenta`（Aaron 原版玫瑰纸白 × 深梅黑 × 亮洋红）
   - `crimson-navy-editorial`（猩红 × 暖象牙白 × 牛津深蓝）
   - `amazon-commerce`（亚马逊橙 × 深海墨蓝 × 石板蓝 × 云灰白）
@@ -31,7 +32,7 @@
 aaron-editorial-motion/
 ├── SKILL.md                  # Agent Skill 核心工作流与硬约束规范
 ├── references/
-│   ├── visual-system.md      # 7 套色板、3:4/9:16 几何规范与文字减法原则
+│   ├── visual-system.md      # 8 套色板、3:4/9:16 几何规范与文字减法原则
 │   └── scene-primitives-catalog.md  # 38 种场景原语、5 种转场与 plan.json Schema 手册
 ├── styles/
 │   └── registry.json         # 多色板主题注册表

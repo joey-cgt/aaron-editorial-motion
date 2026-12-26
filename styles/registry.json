@@ -203,6 +203,35 @@
       "interstitialSubBg": "#232F3E",
       "danger": "#D13212",
       "success": "#E88200"
+    },
+    "moss-lime-editorial": {
+      "name": "青柠森系 · 暖米白 × 荧光青柠 × 灰松石绿 × 深苔藓黑",
+      "description": "Noguchi 日系森感杂志配色（#FFFEEF × #9FD700 × #446158 × #272C1A），兼具高饱和荧光青柠吸睛度与深苔藓沉稳高级感，适合 AI 工具、设计审美与效率口播",
+      "lightBg": "#FFFEEF",
+      "lightGlow": "rgba(159, 215, 0, 0.14)",
+      "darkBg": "#272C1A",
+      "darkGlow": "rgba(159, 215, 0, 0.22)",
+      "accent": "#5D8F00",
+      "accentBright": "#9FD700",
+      "accentSoft": "rgba(159, 215, 0, 0.22)",
+      "interstitialBg": "#5E9200",
+      "interstitialCenter": "#78B300",
+      "inkLight": "#272C1A",
+      "inkLightMuted": "#446158",
+      "inkDark": "#FFFEEF",
+      "inkDarkMuted": "#A8BEB5",
+      "cardLightBg": "#FFFFFF",
+      "cardLightBorder": "rgba(68, 97, 88, 0.26)",
+      "cardDarkBg": "#446158",
+      "cardDarkBorder": "rgba(159, 215, 0, 0.42)",
+      "dotLight": "rgba(68, 97, 88, 0.22)",
+      "dotDark": "rgba(159, 215, 0, 0.18)",
+      "particleColor": "#9FD700",
+      "darkPillBg": "#FFFEEF",
+      "darkPillText": "#4D7A00",
+      "interstitialSubBg": "#272C1A",
+      "danger": "#D94336",
+      "success": "#5D8F00"
     }
   }
 }

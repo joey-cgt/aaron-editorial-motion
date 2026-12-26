@@ -17,7 +17,7 @@
 | `darkPillBg` / `darkPillText` | `#FDF7FA` / `#D8259B` | 深色画布与全屏实拍上的反色关键词高亮胶囊 |
 | `interstitialSubBg` | `#0E0A0D` | 高潮插卡底部的深色高反差字幕底条 |
 
-## 2. 7 套正式注册色板与换肤铁律（Palette Swap API）
+## 2. 8 套正式注册色板与换肤铁律（Palette Swap API）
 
 全部注册于 `aaron-editorial-motion/styles/registry.json` 与 `studio/src/styles/palettes.ts`：
 
@@ -25,6 +25,7 @@
 |---|---|---|
 | `aaron-rose-magenta` | `#F1E9E5` × `#160919` × `#D8259B` | Aaron 原版科技杂志感、强辨识度吸睛口播 |
 | `apple-modern` | `#F5F5F7` × `#1D1D1F` × `#AAAAAA` × `#007AFF` | **AI 工具教学、软件实操录屏、浅色穿搭极简科技流（实测爆款）** |
+| `moss-lime-editorial` | `#FFFEEF` × `#272C1A` × `#446158` × `#9FD700`（浅底强调 `#5D8F00`） | **日系森感/新锐设计科技流、AI 工具、创意与高辨识度效率口播** |
 | `crimson-navy-editorial` | `#EFE7DC` × `#002E51` × `#A6032F`（暗底高光 `#F04D6C`） | 金融时报/高定杂志感、深度商业洞察 |
 | `amazon-commerce` | `#EAEDED` × `#232F3E` × `#37475A` × `#FF9900` | AI 变现战报、电商/副业收益拆解（天然呼应微信转账橙） |
 | `cobalt-executive` | `#F4F2EC` × `#0E131B` × `#2B5CFF` | 理性商业财经、管理方法论 |

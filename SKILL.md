@@ -24,7 +24,7 @@ description: >-
 
 - **Python 环境**：工作区 `.venv\Scripts\python.exe`（需 `torch`、`transformers`、`modelscope`、`opencv-python`、`pillow`、`numpy`、`qwen-asr`）。
 - **独立工具链根目录**：`aaron-editorial-motion/`
-  - `styles/registry.json`：**多色板主题注册表**，内置 7 套验收色板：`aaron-rose-magenta`（原版）、`apple-modern`（苹果浅灰白 × 深空黑 × 银灰 × 系统蓝）、`crimson-navy-editorial`（猩红 × 象牙白 × 牛津深蓝）、`amazon-commerce`（亚马逊橙 × 深海墨蓝 × 石板蓝 × 云灰白）、`cobalt-executive`、`emerald-clarity`、`amber-editorial`；支持直接从用户上传色卡图抽色新增预设或在 `plan.json` 用 `paletteOverride` 覆写任意 Token。
+  - `styles/registry.json`：**多色板主题注册表**，内置 8 套验收色板：`aaron-rose-magenta`（原版）、`apple-modern`（苹果浅灰白 × 深空黑 × 银灰 × 系统蓝）、`moss-lime-editorial`（暖米白 × 荧光青柠 × 灰松石绿 × 深苔藓黑）、`crimson-navy-editorial`（猩红 × 象牙白 × 牛津深蓝）、`amazon-commerce`（亚马逊橙 × 深海墨蓝 × 石板蓝 × 云灰白）、`cobalt-executive`、`emerald-clarity`、`amber-editorial`；支持直接从用户上传色卡图抽色新增预设或在 `plan.json` 用 `paletteOverride` 覆写任意 Token。
   - `scripts/prep_media.py`：头尾空段精剪、30fps CFR H.264（`-g 30`）归一化、Qwen3-ASR / ForcedAligner 毫秒级字词对齐。
   - `scripts/extract_portrait_matte.py`：仅针对真人出镜片段（约占全片 25%–30%）执行 RMBG-1.4 选择性人像抠像，支持 `--person-gate`（SegFormer-B0 纯人像语义门控 + 最大连通域过滤，剔除发顶墙贴/杂物）与 `--crop-bottom-ratio`；输出 VP9-Alpha `.webm`。
   - `scripts/verify_aaron_render.py`：自动按画幅比例（`9:16` 或 `3:4`）绘制安全线，生成渲染前 Preflight 关键帧拼图与渲染后全片 QA 巡检网格图。
@@ -33,7 +33,7 @@ description: >-
 
 ### 替换色板与自定义主题接口（Palette Swap）
 无需修改组件逻辑，在项目的 `plan.json` 中任选以下方式即可换肤：
-1. **整套切换预设色板**：设置 `"paletteId": "apple-modern"`（可选 7 套内置色板）；
+1. **整套切换预设色板**：设置 `"paletteId": "apple-modern"`（可选 8 套内置色板）；
 2. **局部精细覆写 Token**：保留基准 `paletteId` 并增加 `"paletteOverride": { ... }`；
 3. **深底文字高对比铁律**：定制暗色调高饱和色板（如深蓝底配猩红）时，必须单独设置高明度 `accentBright` 供深色画布上的高亮文字与序号使用，且所有组件表面/珠光/边框必须 100% 绑定 `palette` Token，严禁硬编码洋红/紫梅色值。
 
